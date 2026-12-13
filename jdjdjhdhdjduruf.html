@@ -1,0 +1,3128 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#08080b">
+<title>DARK MIKEY — Tokyo Revengers</title>
+<style>
+:root{
+ --bg:#08080b;--panel:#111117;--panel2:#191922;
+ --red:#e32636;--red2:#ff5362;--white:#f5f5f7;
+ --muted:#92929e;--line:#292933;--gold:#d8b46a
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--white);
+font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,94%);margin:auto}
+header{height:68px;position:sticky;top:0;z-index:20;
+background:#09090df2;backdrop-filter:blur(15px);
+border-bottom:1px solid var(--line)}
+nav{height:100%;display:flex;align-items:center;
+justify-content:space-between;gap:15px}
+.logo{font-size:21px;font-weight:1000;letter-spacing:2px}
+.logo span{color:var(--red)}
+.logo small{display:block;color:var(--muted);
+font-size:9px;letter-spacing:3px}
+.navlinks{display:flex;gap:20px;font-size:12px;color:#ccc}
+.navlinks a:hover{color:var(--red2)}
+.navbutton{background:#17171e;color:white;border:1px solid var(--line);
+border-radius:9px;padding:10px 13px}
+.hero{min-height:570px;display:flex;align-items:center;
+position:relative;overflow:hidden;
+background:radial-gradient(ellipse at 80% 45%,#65141d55,transparent 42%)}
+.hero:after{content:"卍";position:absolute;right:1%;
+font-size:clamp(230px,40vw,500px);font-weight:1000;
+color:#ffffff07;pointer-events:none}
+.hero-content{position:relative;z-index:2;padding:65px 0}
+.label{color:var(--red2);letter-spacing:4px;
+font-size:11px;font-weight:bold}
+h1{font-size:clamp(48px,10vw,110px);line-height:.9;
+letter-spacing:-5px;margin:20px 0}
+h1 span{color:var(--red)}
+.hero p{max-width:570px;color:#b5b5bf;line-height:1.8}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{padding:14px 19px;border-radius:9px;
+border:1px solid var(--line);background:#15151c;color:white;
+font-weight:bold}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn:hover{filter:brightness(1.2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);
+gap:10px;margin-top:45px;max-width:720px}
+.stat{padding:15px;background:#ffffff08;
+border:1px solid #ffffff12;border-radius:10px}
+.stat b{font-size:25px;display:block}
+.stat small{color:var(--muted);font-size:10px}
+section{padding:55px 0}
+.section-title{margin-bottom:24px}
+.section-title small{color:var(--red2);letter-spacing:3px;font-weight:bold}
+.section-title h2{font-size:clamp(29px,5vw,43px);margin:8px 0}
+.section-title p{color:var(--muted);font-size:13px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.feature{background:linear-gradient(140deg,#1b1b25,#101016);
+border:1px solid var(--line);border-radius:14px;padding:22px}
+.feature strong{color:var(--red);font-size:12px}
+.feature h3{margin:12px 0 7px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.7}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;
+gap:10px;margin-bottom:16px}
+.field{background:#14141b;color:white;border:1px solid var(--line);
+border-radius:9px;padding:13px;width:100%;outline:none}
+.field:focus{border-color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{background:#15151c;border:1px solid var(--line);
+color:#ccc;border-radius:20px;padding:8px 13px;font-size:11px}
+.chip.active,.chip:hover{background:#4b1018;border-color:var(--red);color:white}
+.results{color:var(--muted);font-size:12px;margin:12px 0}
+.characters{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:13px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--red)}
+.art{height:165px;position:relative;display:grid;place-items:center;
+overflow:hidden;background:
+radial-gradient(circle at 50% 35%,#7b202b,#21121a 55%,#0d0d12)}
+.art:before{content:"";position:absolute;inset:0;
+background:linear-gradient(0deg,#111117,transparent 70%)}
+.initial{font-size:78px;font-weight:1000;color:#ffffff22;
+text-shadow:0 0 30px #e3263655}
+.group{position:absolute;top:10px;left:10px;z-index:2;
+background:#09090dcc;border:1px solid #ffffff30;
+padding:5px 8px;border-radius:5px;font-size:9px}
+.heart{position:absolute;right:10px;top:8px;z-index:3;
+border:1px solid #ffffff33;background:#09090dcc;
+color:white;border-radius:50%;width:30px;height:30px}
+.heart.active{color:#ff5262;border-color:#ff5262}
+.cardbody{padding:13px}
+.card h3{font-size:15px;margin:0 0 5px}
+.jp{font-size:10px;color:var(--muted)}
+.card p{font-size:11px;color:#bcbcc5;min-height:34px}
+.cardbottom{display:flex;align-items:center;justify-content:space-between}
+.badge{font-size:9px;color:#ff7782;background:#43151d;
+padding:5px 7px;border-radius:5px}
+.open{background:none;border:0;color:white;font-size:10px;font-weight:bold}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.gangs{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.gang{background:linear-gradient(140deg,#1a1a24,#101016);
+border:1px solid var(--line);padding:20px;border-radius:13px}
+.gang-symbol{font-size:32px;color:var(--red);font-weight:1000}
+.gang h3{margin:10px 0}
+.gang p{font-size:12px;color:var(--muted);line-height:1.7}
+.timeline{border-left:2px solid #62202a;margin-left:10px;padding-left:23px}
+.event{position:relative;margin-bottom:25px}
+.event:before{content:"";position:absolute;left:-30px;top:4px;
+width:11px;height:11px;border-radius:50%;background:var(--red)}
+.event p{font-size:12px;color:var(--muted)}
+.notice{padding:20px;border:1px solid #5b3035;
+background:#251117;border-radius:12px;color:#c9b9bd;font-size:12px}
+footer{padding:30px 0;border-top:1px solid var(--line);
+color:var(--muted);font-size:11px}
+.modal{display:none;position:fixed;inset:0;background:#000d;
+z-index:50;align-items:center;justify-content:center;padding:12px}
+.modal.show{display:flex}
+.modalbox{width:min(700px,100%);max-height:90vh;overflow:auto;
+background:#14141b;border:1px solid #444;border-radius:15px}
+.modalhead{padding:25px;background:radial-gradient(circle at 80% 20%,#641a24,#18131b)}
+.modalhead .initial{font-size:65px}
+.modalhead h2{margin:0;font-size:29px}
+.modalcontent{padding:23px}
+.modalcontent h3{color:var(--red2);font-size:12px;letter-spacing:2px}
+.modalcontent p{font-size:13px;color:#c3c3cc;line-height:1.8}
+.modalclose{float:right;background:#09090d;color:white;
+border:1px solid #555;border-radius:8px;padding:8px 12px}
+.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.detail{background:#ffffff08;border:1px solid var(--line);
+border-radius:8px;padding:12px;font-size:12px}
+.detail small{display:block;color:var(--muted);margin-bottom:5px}
+@media(max-width:850px){
+.characters{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:620px){
+.navlinks{display:none}
+.hero{min-height:520px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.feature-grid{grid-template-columns:1fr}
+.characters{grid-template-columns:repeat(2,1fr);gap:9px}
+.gangs{grid-template-columns:1fr}
+.toolbar{grid-template-columns:1fr 1fr}
+.toolbar input{grid-column:1/-1}
+.art{height:140px}
+.cardbody{padding:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="wrap">
+<a href="#home" class="logo">DARK <span>MIKEY</span><small>TOKYO REVENGERS DATABASE</small></a>
+<div class="navlinks">
+<a href="#characters">Персонажи</a>
+<a href="#gangs">Банды</a>
+<a href="#timeline">Хронология</a>
+<a href="#about">О проекте</a>
+</div>
+<button class="navbutton" id="favorites">♡ Избранное</button>
+</nav>
+</header>
+
+<main>
+<div class="hero" id="home">
+<div class="wrap hero-content">
+<div class="label">UNOFFICIAL ANIME ENCYCLOPEDIA</div>
+<h1>WELCOME TO<br><span>DARK TOKYO</span></h1>
+<p>Большая энциклопедия мира Tokyo Revengers. Персонажи, группировки, биографии, отношения и события, изменившие судьбы Токио.</p>
+<div class="actions">
+<a href="#characters" class="btn red">Открыть базу персонажей ↗</a>
+<a href="#gangs" class="btn">Изучить группировки</a>
+</div>
+<div class="stats">
+<div class="stat"><b id="total">0</b><small>ПЕРСОНАЖЕЙ</small></div>
+<div class="stat"><b>10+</b><small>ГРУППИРОВОК</small></div>
+<div class="stat"><b>∞</b><small>ИСТОРИЙ И СВЯЗЕЙ</small></div>
+<div class="stat"><b>DM</b><small>FAN PROJECT</small></div>
+</div>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+<div class="feature-grid">
+<div class="feature"><strong>01 / ARCHIVE</strong><h3>Персональные досье</h3><p>Биография, характер, способности, связи и роль каждого героя.</p></div>
+<div class="feature"><strong>02 / FACTIONS</strong><h3>Уличные банды</h3><p>История группировок, лидеры и известные участники.</p></div>
+<div class="feature"><strong>03 / STORY</strong><h3>История событий</h3><p>Основные сюжетные этапы и временные линии.</p></div>
+</div>
+</div>
+</section>
+
+<section id="characters">
+<div class="wrap">
+<div class="section-title">
+<small>DATABASE / 001</small>
+<h2>Персонажи</h2>
+<p>Найди героя через поиск или выбери группировку.</p>
+</div>
+<div class="toolbar">
+<input class="field" id="search" placeholder="Поиск персонажа...">
+<select class="field" id="group">
+<option value="">Все группировки</option>
+</select>
+<select class="field" id="sort">
+<option value="az">По имени А—Я</option>
+<option value="za">По имени Я—А</option>
+<option value="leader">Сначала лидеры</option>
+</select>
+</div>
+<div class="filters" id="filters">
+<button class="chip active" data-filter="">Все</button>
+<button class="chip" data-filter="Томан">Томан</button>
+<button class="chip" data-filter="Вальхалла">Вальхалла</button>
+<button class="chip" data-filter="Чёрные драконы">Чёрные драконы</button>
+<button class="chip" data-filter="Тенджику">Тенджику</button>
+<button class="chip" data-filter="Брахман">Брахман</button>
+<button class="chip" data-filter="Рокухара Тандай">Рокухара Тандай</button>
+<button class="chip" data-filter="Семья">Семья</button>
+<button class="chip" data-filter="Другие">Другие</button>
+</div>
+<div class="results" id="results"></div>
+<div class="characters" id="characterGrid"></div>
+</div>
+</section>
+
+<section id="gangs">
+<div class="wrap">
+<div class="section-title"><small>FACTIONS / 002</small><h2>Группировки</h2></div>
+<div class="gangs" id="gangGrid"></div>
+</div>
+</section>
+
+<section id="timeline">
+<div class="wrap">
+<div class="section-title"><small>STORY / 003</small><h2>Хронология</h2></div>
+<div class="timeline">
+<div class="event"><b>Основание Toman</b><p>Группа друзей создаёт Токийскую свастику, которая становится центром истории.</p></div>
+<div class="event"><b>Конфликт с Мёбиусом</b><p>Противостояние становится первым крупным испытанием для Такэмити.</p></div>
+<div class="event"><b>Кровавый Хэллоуин</b><p>Прошлое Баджи и Казуторы приводит к трагическому конфликту.</p></div>
+<div class="event"><b>Чёрные драконы</b><p>Такэмити сталкивается с историей семьи Сиба и наследием старой банды.</p></div>
+<div class="event"><b>Тенджику</b><p>Изана Курокава и его группировка бросают вызов Toman.</p></div>
+<div class="event"><b>Эпоха трёх божеств</b><p>В центре событий оказываются Брахман, Рокухара Тандай и другие силы.</p></div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap">
+<div class="section-title"><small>ABOUT / 004</small><h2>DARK MIKEY</h2></div>
+<div class="notice">DARK MIKEY — независимый фанатский проект по мотивам Tokyo Revengers Кэна Вакуи. Не связан с официальными правообладателями. Все персонажи и оригинальные произведения принадлежат их владельцам. Некоторые сведения могут зависеть от сюжетной арки или временной линии. Изображения персонажей не включены в эту версию: карточки используют стилизованные текстовые обозначения, а не выдают заглушки за официальные арты.</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">DARK MIKEY · TOKYO REVENGERS FAN DATABASE · НЕОФИЦИАЛЬНЫЙ ФАН-ПРОЕКТ</div></footer>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<div id="modalContent"></div>
+</div>
+</div>
+
+<script>
+const people=[
+["Мандзиро Сано","佐野 万次郎","Майки","Томан","Лидер Toman","Майки — харизматичный лидер, чья лёгкость в общении контрастирует с огромной силой и тяжёлым внутренним грузом.","Боевые искусства, невероятная ударная сила, лидерство.","Синъитиро, Эмма, Дракен, Баджи.","Один из основателей Toman и центральная фигура истории.","Лидер","М"],
+["Кэн Рюгудзи","龍宮寺 堅","Дракен","Томан","Вице-лидер Toman","Дракен — спокойный и рассудительный боец, который часто удерживает Майки от необдуманных решений.","Выносливость, рукопашный бой, тактическое мышление.","Майки, Эмма, основатели Toman.","Моральная опора группировки.","Вице-лидер","Д"],
+["Такэмити Ханагаки","花垣 武道","Такэмитчи","Томан","Главный герой","Такэмити начинает как обычный парень, но постепенно становится человеком, который не отступает перед невозможными обстоятельствами.","Стойкость, решимость, способность объединять людей.","Хината, Наото, Чифую, Майки.","Его попытки изменить будущее лежат в основе сюжета.","Главный герой","Т"],
+["Кэйсукэ Баджи","場地 圭介","Баджи","Томан / Вальхалла","Капитан первого отряда","Баджи импульсивен и предан друзьям. За грубой манерой скрывается сильное чувство долга.","Сила, выносливость, решительность.","Чифую, Майки, Казутора.","Его поступки важны для Кровавого Хэллоуина.","Капитан","Б"],
+["Чифую Мацуно","松野 千冬","Чифую","Томан","Заместитель капитана первого отряда","Верный товарищ, который умеет сохранять здравый смысл и поддерживать друзей.","Наблюдательность, верность, боевые навыки.","Баджи, Такэмити.","Один из важнейших союзников Такэмити.","Заместитель","Ч"],
+["Такashi Мицуя","三ツ谷 隆","Мицуя","Томан","Капитан второго отряда","Уравновешенный и ответственный участник Toman, заботящийся о близких.","Рукопашный бой, лидерство, выдержка.","Хаккай, Юдзуха, Луна и Мана.","Один из основателей Toman.","Капитан","М"],
+["Харуки Хаяси","林田 春樹","Пах-чин","Томан","Капитан третьего отряда","Вспыльчивый, прямолинейный и преданный товарищ.","Физическая сила, смелость.","Пеян, Майки, Дракен.","Один из основателей Toman.","Капитан","П"],
+["Рёхэй Хаяси","林 良平","Пеян","Томан","Заместитель капитана третьего отряда","Эмоциональный и преданный участник Toman.","Выносливость, рукопашный бой.","Пах-чин, Майки.","Поддерживает товарищей в конфликтах.","Заместитель","П"],
+["Нахоя Кавата","河田 ナホヤ","Смайли","Томан","Капитан четвёртого отряда","Известен постоянной улыбкой, которая не мешает ему быть опасным бойцом.","Рукопашный бой, скорость.","Соуя.","Старший брат Соуи.","Капитан","С"],
+["Соуя Кавата","河田 ソウヤ","Энгри","Томан","Заместитель капитана четвёртого отряда","Обычно мягкий и тихий, но в определённых обстоятельствах способен раскрыть огромную силу.","Взрывная сила, выносливость.","Нахоя.","Младший брат Нахои.","Заместитель","Э"],
+["Юсукэ Муто","武藤 泰宏","Мучо","Томан / Тенджику","Капитан пятого отряда","Сдержанный и дисциплинированный боец.","Сила, дисциплина, командование.","Майки, Тенджику.","Его роль становится заметной в конфликте с Тенджику.","Капитан","М"],
+["Казутора Ханэмия","羽宮 一虎","Казутора","Вальхалла / Томан","Один из основателей Toman","Казутора переживает тяжёлые внутренние конфликты и чувство вины. Его прошлое связано с Майки и Баджи.","Рукопашный бой, непредсказуемость.","Баджи, Майки.","Его решения важны для Кровавого Хэллоуина.","Участник","К"],
+["Тэтта Кисаки","稀咲 鉄太","Кисаки","Другие","Стратег и манипулятор","Кисаки стремится к власти и компенсирует отсутствие выдающейся физической силы расчётом и манипуляциями.","Планирование, организация, манипуляции.","Ханма, Хината, Такэмити, Майки.","Один из главных антагонистов ранних арок.","Антагонист","К"],
+["Шуджи Ханма","半間 修二","Ханма","Мёбиус / Вальхалла","Боец и союзник Кисаки","Любит хаос и риск, отличается высокой выносливостью и непредсказуемостью.","Выносливость, рукопашный бой.","Кисаки, Вальхалла.","Участвует в крупных конфликтах.","Боец","Х"],
+["Нобутака Осанай","長内 信高","Осанай","Мёбиус","Лидер Мёбиуса","Его противостояние с Toman становится одним из первых серьёзных испытаний для героев.","Уличные драки, влияние.","Мёбиус, Пах-чин.","Конфликт с Пах-чином запускает цепочку событий.","Лидер","О"],
+["Изана Курокава","黒川 イザナ","Изана","Тенджику","Лидер Тенджику","Закрытый и сложный персонаж, чья потребность в признании и одиночество определяют его поступки.","Боевые навыки, лидерство, скорость.","Какучо, братья Хайтани, Майки, Эмма.","Его история раскрывает прошлое семьи Сано.","Лидер","И"],
+["Какучо","鶴蝶","Какучо","Тенджику","Правая рука Изаны","Предан Изане, но сохраняет собственное чувство справедливости.","Рукопашный бой, сила.","Изана, Такэмити.","Один из ключевых бойцов Тенджику.","Правая рука","К"],
+["Ран Хайтани","灰谷 蘭","Ран","Тенджику / Рокухара Тандай","Старший брат Хайтани","Уверенный и хладнокровный боец, часто действующий вместе с младшим братом.","Опыт, координация, рукопашный бой.","Риндо.","Вместе с Риндо известен в Роппонги.","Боец","Р"],
+["Риндо Хайтани","灰谷 竜胆","Риндо","Тенджику / Рокухара Тандай","Младший брат Хайтани","Более резкий и прямой, чем Ран; вместе они представляют опасную пару.","Захваты, рукопашный бой.","Ран.","Участник Тенджику и последующих объединений.","Боец","Р"],
+["Канжи Мочизуки","望月 莞爾","Мочизуки","Тенджику / Рокухара Тандай","Сильный боец Тенджику","Известен массивным телосложением и грубой силой.","Физическая сила, выносливость.","Изана, Тенджику.","Один из заметных бойцов группировки.","Боец","М"],
+["Сюдзи Мадарамэ","斑目 獅音","Мадарамэ","Тенджику","Участник высшего состава","Стремится выглядеть грозным и влиятельным.","Уличные драки.","Изана, Тенджику.","Представитель состава Тенджику.","Участник","М"],
+["Тайдзю Сиба","柴 大寿","Тайдзю","Чёрные драконы","Лидер десятого поколения","Жестокий и властный лидер, чьи отношения с младшими братом и сестрой важны для истории.","Огромная сила, лидерство.","Хаккай, Юдзуха.","Создаёт серьёзную угрозу героям.","Лидер","Т"],
+["Хаккай Сиба","柴 八戒","Хаккай","Томан / Чёрные драконы","Заместитель капитана второго отряда","Скрывает страх и переживания за внешней сдержанностью; очень привязан к семье.","Рукопашный бой, физическая сила.","Мицуя, Тайдзю, Юдзуха.","Его семейная история важна для арки Чёрных драконов.","Заместитель","Х"],
+["Юдзуха Сиба","柴 柚葉","Юдзуха","Семья","Сестра Хаккая и Тайдзю","Сильная духом и заботливая, старается защищать младшего брата.","Решительность, стойкость.","Хаккай, Тайдзю.","Важная часть семейной линии Сиба.","Семья","Ю"],
+["Синъитиро Сано","佐野 真一郎","Синъитиро","Семья / Чёрные драконы","Старший брат Майки","Добрый и уважаемый человек, оказавший огромное влияние на Майки и его окружение.","Лидерство, влияние, механика.","Майки, Эмма, Изана.","Его наследие связывает несколько поколений персонажей.","Основатель","С"],
+["Эмма Сано","佐野 エマ","Эмма","Семья","Сестра Майки","Заботливая и открытая девушка, стремящаяся к обычной подростковой жизни.","Эмоциональная стойкость.","Майки, Дракен, Изана.","Важный член семьи Сано.","Семья","Э"],
+["Наото Тачибана","橘 直人","Наото","Семья","Младший брат Хинаты","Помогает Такэмити разбираться в изменениях будущего.","Аналитика, расследование.","Хината, Такэмити.","Важен для механики путешествий во времени.","Союзник","Н"],
+["Хината Тачибана","橘 日向","Хина","Семья","Любовь Такэмити","Добрая и смелая девушка, чья судьба становится отправной точкой истории.","Смелость, эмпатия.","Такэмити, Наото.","Такэмити пытается изменить её будущее.","Главная героиня","Х"],
+["Сэйшу Инуи","乾 青宗","Инупи","Чёрные драконы","Участник Чёрных драконов","Предан идее Чёрных драконов и хранит память о прежнем поколении.","Рукопашный бой, верность.","Коконой, Тайдзю.","Его прошлое связано с историей банды.","Боец","И"],
+["Хадзимэ Коконой","九井 一","Коко","Чёрные драконы","Финансовый стратег","Обладает деловой хваткой и умеет находить деньги и ресурсы для группировок.","Финансы, расчёт, организация.","Инупи, Тайдзю, Кисаки.","Его способности делают его ценным участником организаций.","Стратег","К"],
+["Сэндзю Кавараги","瓦城 千咒","Сэндзю","Брахман","Лидер Брахмана","Сильная и независимая лидерша, которая стремится действовать по собственным принципам.","Боевые навыки, лидерство.","Такэмити, Брахман.","Одна из центральных фигур поздних этапов.","Лидер","С"],
+["Саут Терано","寺野 南","Саут","Рокухара Тандай","Лидер Рокухара Тандай","Опасный и жестокий боец, чья сила и вспыльчивость определяют стиль группировки.","Физическая сила, агрессия.","Рокухара Тандай, Сэндзю, Майки.","Один из лидеров эпохи Трёх божеств.","Лидер","С"],
+["Такэоми Акаси","明石 武臣","Такэоми","Брахман","Стратег Брахмана","Обладает опытом и связями в криминальной среде.","Стратегия, организация.","Сэндзю, Брахман.","Важная фигура поздних сюжетных этапов.","Стратег","Т"],
+["Вакаса Имауси","今牛 若狭","Вакаса","Брахман / Чёрные драконы","Боец прежнего поколения","Известен необычной манерой боя и спокойным характером.","Скорость, техника боя.","Бэнкэй, Синъитиро.","Связан с историей первых Чёрных драконов.","Боец","В"],
+["Кэйдзо Араси","荒師 慶三","Бэнкэй","Брахман / Чёрные драконы","Боец прежнего поколения","Крупный и мощный боец, чья сила сочетается с опытом.","Физическая сила, выносливость.","Вакаса, Синъитиро.","Один из известных бойцов прошлого поколения.","Боец","Б"],
+["Харутиё Санзу","三途 春千夜","Санзу","Другие","Персонаж поздних временных линий","Предан Майки и отличается крайне резким поведением.","Хладнокровие, боевые навыки.","Майки, Сэндзю, Такэоми.","Особенно важен в поздних сюжетных этапах.","Боец","С"],
+["Ацуши Сэндо","千堂 敦","Аккун","Другие","Друг детства Такэмити","Один из близких друзей Такэмити, чья судьба меняется в разных временных линиях.","Верность, решимость.","Такэмити, Ямагиси, Макото, Такуя.","Показывает влияние событий на обычных людей.","Друг","А"],
+["Кадзуси Ямагиси","山岸 一司","Ямагиси","Другие","Друг Такэмити","Интересуется уличными группировками и часто выступает источником сведений.","Знание уличной среды.","Такэмити, Аккун, Макото, Такуя.","Помогает раскрывать устройство мира группировок.","Друг","Я"],
+["Макото Сузуки","鈴木 マコト","Макото","Другие","Друг Такэмити","Входит в круг друзей Такэмити до того, как тот оказывается втянут в конфликты.","—","Такэмити, Аккун, Ямагиси, Такуя.","Второстепенный персонаж школьного окружения.","Друг","М"],
+["Такуя Ямамото","山本 タクヤ","Такуя","Другие","Друг Такэмити","Часть близкого круга Такэмити до начала крупных событий.","—","Такэмити, Аккун, Ямагиси, Макото.","Второстепенный персонаж школьного окружения.","Друг","Т"]
+];
+
+const gangs=[
+["卍","Токийская свастика (Toman)","Главная группировка ранней истории. Основана кругом друзей во главе с Майки.","Майки, Дракен, Баджи, Мицуя, Такэмити"],
+["M","Мёбиус","Группировка, конфликт с которой становится одним из первых испытаний для Toman.","Осанай, Ханма"],
+["V","Вальхалла","Объединение, центральное для событий Кровавого Хэллоуина.","Казутора, Ханма, Баджи"],
+["黒","Чёрные драконы","Группировка с несколькими поколениями и историей семьи Сано.","Синъитиро, Тайдзю, Инупи, Коконой"],
+["天","Тенджику","Мощная группировка из Йокогамы под руководством Изаны.","Изана, Какучо, братья Хайтани"],
+["梵","Брахман","Объединение эпохи Трёх божеств.","Сэндзю, Такэоми, Вакаса, Бэнкэй"],
+["六","Рокухара Тандай","Одна из сил эпохи Трёх божеств.","Саут, Мочизуки"],
+["卍","Канто Мандзи","Организация поздних временных линий, связанная с Майки.","Майки, Санзу"],
+["梵","Бонтен","Криминальная организация одной из временных линий.","Майки и участники организации"]
+];
+
+const $=s=>document.querySelector(s);
+let favorites=JSON.parse(localStorage.getItem("dm-favs")||"[]");
+let quick="",favoriteMode=false;
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function render(){
+ let q=$("#search").value.toLowerCase().trim();
+ let g=$("#group").value;
+ let sort=$("#sort").value;
+ let list=people.map((p,i)=>({...p,id:i})).filter(p=>{
+  let hay=p.slice(0,10).join(" ").toLowerCase();
+  return (!q||hay.includes(q)) &&
+  (!g||p[3].includes(g)) &&
+  (!quick||p[3].includes(quick)) &&
+  (!favoriteMode||favorites.includes(p[0]));
+ });
+ if(sort==="az")list.sort((a,b)=>a[0].localeCompare(b[0],"ru"));
+ if(sort==="za")list.sort((a,b)=>b[0].localeCompare(a[0],"ru"));
+ if(sort==="leader")list.sort((a,b)=>(b[9].includes("Лидер")?1:0)-(a[9].includes("Лидер")?1:0));
+
+ $("#total").textContent=people.length;
+ $("#results").textContent=`Найдено персонажей: ${list.length}`;
+ $("#characterGrid").innerHTML=list.length?list.map(p=>`
+ <article class="card">
+  <div class="art">
+   <span class="group">${esc(p[3].split(" / ")[0])}</span>
+   <button class="heart ${favorites.includes(p[0])?"active":""}" data-fav="${p.id}">${favorites.includes(p[0])?"♥":"♡"}</button>
+   <div class="initial">${esc(p[10])}</div>
+  </div>
+  <div class="cardbody">
+   <h3>${esc(p[0])}</h3>
+   <div class="jp">${esc(p[1])} · ${esc(p[2])}</div>
+   <p>${esc(p[4])}</p>
+   <div class="cardbottom">
+    <span class="badge">${esc(p[9])}</span>
+    <button class="open" data-open="${p.id}">ДОСЬЕ ↗</button>
+   </div>
+  </div>
+ </article>`).join(""):`<div class="empty">Персонажи не найдены.</div>`;
+}
+
+function profile(i){
+ let p=people[i];
+ if(!p)return;
+ $("#modalContent").innerHTML=`
+ <div class="modalhead">
+  <button class="modalclose" onclick="closeProfile()">✕</button>
+  <div class="label">CHARACTER FILE / DM-${String(i+1).padStart(3,"0")}</div>
+  <div class="initial">${esc(p[10])}</div>
+  <h2>${esc(p[0])}</h2>
+  <div>${esc(p[1])} · ${esc(p[2])}</div>
+ </div>
+ <div class="modalcontent">
+  <div class="detailgrid">
+   <div class="detail"><small>Группировка</small>${esc(p[3])}</div>
+   <div class="detail"><small>Роль</small>${esc(p[9])}</div>
+  </div>
+  <h3>Биография</h3><p>${esc(p[5])}</p>
+  <h3>Способности</h3><p>${esc(p[6])}</p>
+  <h3>Связи</h3><p>${esc(p[7])}</p>
+  <h3>Роль в сюжете</h3><p>${esc(p[8])}</p>
+  <button class="btn red" onclick="toggleFavorite(${i});profile(${i})">
+  ${favorites.includes(p[0])?"♥ Убрать из избранного":"♡ Добавить в избранное"}
+  </button>
+ </div>`;
+ $("#modal").classList.add("show");
+ document.body.style.overflow="hidden";
+}
+
+function closeProfile(){
+ $("#modal").classList.remove("show");
+ document.body.style.overflow="";
+}
+function toggleFavorite(i){
+ let name=people[i][0];
+ favorites=favorites.includes(name)?
+ favorites.filter(x=>x!==name):[...favorites,name];
+ localStorage.setItem("dm-favs",JSON.stringify(favorites));
+ render();
+}
+function renderGangs(){
+ $("#gangGrid").innerHTML=gangs.map(g=>`
+ <article class="gang">
+ <div class="gang-symbol">${esc(g[0])}</div>
+ <h3>${esc(g[1])}</h3>
+ <p>${esc(g[2])}</p>
+ <p><b>Известные участники:</b> ${esc(g[3])}</p>
+ </article>`).join("");
+}
+
+let groups=[...new Set(people.flatMap(p=>p[3].split(" / ")))].sort();
+$("#group").innerHTML='<option value="">Все группировки</option>'+
+ groups.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join("");
+
+$("#search").addEventListener("input",render);
+$("#group").addEventListener("change",render);
+$("#sort").addEventListener("change",render);
+
+$("#filters").addEventListener("click",e=>{
+ let b=e.target.closest("[data-filter]");
+ if(!b)return;
+ quick=b.dataset.filter;
+ document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));
+ $("#group").value="";
+ render();
+});
+
+$("#characterGrid").addEventListener("click",e=>{
+ let f=e.target.closest("[data-fav]");
+ let o=e.target.closest("[data-open]");
+ if(f){toggleFavorite(Number(f.dataset.fav));return}
+ if(o){profile(Number(o.dataset.open));return}
+ let card=e.target.closest(".card");
+ if(card)profile(Number(card.querySelector("[data-open]").dataset.open));
+});
+
+$("#favorites").onclick=()=>{
+ favoriteMode=!favoriteMode;
+ $("#favorites").textContent=favoriteMode?"♥ Все персонажи":"♡ Избранное";
+ $("#characters").scrollIntoView({behavior:"smooth"});
+ render();
+};
+
+$("#modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeProfile();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeProfile();
+});
+
+renderGangs();
+render();
+</script>
+<!-- BODY CLOSE MOVED TO END -->
+
+<style>
+/* DARK MIKEY — EXPANSION 2 */
+.dm-extra{padding:24px 16px;margin:20px auto;max-width:1200px}
+.dm-extra h2{font-size:25px;margin-bottom:16px}
+.dm-panel{background:#111;border:1px solid #292929;border-radius:16px;padding:18px;margin:14px 0}
+.dm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.dm-stat{background:#181818;border:1px solid #292929;border-radius:13px;padding:17px}
+.dm-stat strong{display:block;color:#ff3434;font-size:27px;margin-bottom:5px}
+.dm-stat span{color:#aaa;font-size:13px}
+.dm-btn{background:#b20f20;color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;margin:4px}
+.dm-btn.secondary{background:#252525;border:1px solid #444}
+.dm-input,.dm-select,.dm-textarea{width:100%;background:#090909;color:white;border:1px solid #333;border-radius:9px;padding:12px;margin:7px 0;box-sizing:border-box}
+.dm-textarea{min-height:90px;resize:vertical}
+.dm-achievement{display:flex;align-items:center;gap:12px;padding:13px;background:#191919;border-radius:12px;border:1px solid #303030}
+.dm-achievement .icon{font-size:27px}
+.dm-achievement small{display:block;color:#aaa;margin-top:4px}
+.dm-achievement.locked{opacity:.4;filter:grayscale(1)}
+.dm-timeline{border-left:2px solid #a91626;margin:15px 0 15px 9px;padding-left:20px}
+.dm-event{position:relative;padding:0 0 20px}
+.dm-event:before{content:"";position:absolute;left:-26px;top:4px;width:10px;height:10px;background:#ff263e;border-radius:50%;box-shadow:0 0 12px #ff263e}
+.dm-event strong{color:#ff4656}
+.dm-note-list{display:grid;gap:8px;margin-top:12px}
+.dm-note{background:#1b1b1b;border:1px solid #333;padding:12px;border-radius:10px}
+.dm-note button{float:right}
+.dm-result{padding:15px;border:1px solid #383838;background:#171717;border-radius:12px;margin-top:12px}
+.dm-progress{height:8px;background:#333;border-radius:20px;overflow:hidden;margin-top:10px}
+.dm-progress div{height:100%;background:#e21d35;width:0;transition:.3s}
+@media(max-width:500px){.dm-extra h2{font-size:21px}.dm-extra{padding:16px 12px}}
+</style>
+
+<section class="dm-extra">
+  <h2>◈ ЦЕНТР СТАТИСТИКИ</h2>
+  <div class="dm-grid">
+    <div class="dm-stat"><strong id="dmViewed">0</strong><span>Открыто досье</span></div>
+    <div class="dm-stat"><strong id="dmFavorites">0</strong><span>Избранные персонажи</span></div>
+    <div class="dm-stat"><strong id="dmNotes">0</strong><span>Личные заметки</span></div>
+    <div class="dm-stat"><strong id="dmAchievements">0</strong><span>Получено достижений</span></div>
+  </div>
+</section>
+
+<section class="dm-extra">
+  <h2>🏆 ДОСТИЖЕНИЯ</h2>
+  <div class="dm-grid" id="dmAchievementList"></div>
+</section>
+
+<section class="dm-extra">
+  <h2>⚔ СРАВНЕНИЕ ПЕРСОНАЖЕЙ</h2>
+  <div class="dm-panel">
+    <p>Выбери двух персонажей для сравнения.</p>
+    <select class="dm-select" id="dmCompareA"></select>
+    <select class="dm-select" id="dmCompareB"></select>
+    <button class="dm-btn" onclick="dmCompare()">СРАВНИТЬ</button>
+    <div id="dmCompareResult"></div>
+  </div>
+</section>
+
+<section class="dm-extra">
+  <h2>📝 ЛИЧНЫЕ ЗАМЕТКИ</h2>
+  <div class="dm-panel">
+    <select class="dm-select" id="dmNoteCharacter"></select>
+    <textarea class="dm-textarea" id="dmNoteText" placeholder="Напиши свою заметку о персонаже..."></textarea>
+    <button class="dm-btn" onclick="dmSaveNote()">СОХРАНИТЬ ЗАМЕТКУ</button>
+    <div id="dmNoteList" class="dm-note-list"></div>
+  </div>
+</section>
+
+<section class="dm-extra">
+  <h2>⌛ ХРОНОЛОГИЯ СОБЫТИЙ</h2>
+  <div class="dm-panel">
+    <div class="dm-timeline" id="dmTimeline">
+      <div class="dm-event"><strong>Основание Toman</strong><p>Формирование банды Tokyo Manji Gang и начало истории Такэмичи.</p></div>
+      <div class="dm-event"><strong>Конфликт с Moebius</strong><p>Противостояние, которое меняет отношения между участниками Toman.</p></div>
+      <div class="dm-event"><strong>Битва с Valhalla</strong><p>Крупный конфликт, повлиявший на судьбу Майки и его окружения.</p></div>
+      <div class="dm-event"><strong>Противостояние Black Dragon</strong><p>Новый этап борьбы за влияние и будущее Toman.</p></div>
+      <div class="dm-event"><strong>Конфликт Tenjiku</strong><p>Одно из ключевых столкновений истории.</p></div>
+    </div>
+    <small style="color:#888">Хронология краткая и не заменяет полный разбор событий манги.</small>
+  </div>
+</section>
+
+<script>
+(function(){
+"use strict";
+
+const KEY="dark_mikey_expansion_2";
+let state={viewed:[],notes:[],achievements:[]};
+
+try{
+ const saved=JSON.parse(localStorage.getItem(KEY)||"{}");
+ state={...state,...saved};
+}catch(e){}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(state));
+ update();
+}
+
+function getPeople(){
+ if(typeof people!=="undefined" && Array.isArray(people)){
+  return people.map((p,i)=>({
+   id:i,
+   name:String(p[0]||"Неизвестный"),
+   gang:String(p[3]||"Неизвестно"),
+   role:String(p[4]||"Персонаж")
+  }));
+ }
+ return [];
+}
+
+function getFavorites(){
+ try{
+  return JSON.parse(localStorage.getItem("darkmikey_favorites")||"[]");
+ }catch(e){return [];}
+}
+
+const achievements=[
+ {id:"first",icon:"👁",name:"Первое досье",desc:"Открой первое досье персонажа.",check:()=>state.viewed.length>=1},
+ {id:"five",icon:"📚",name:"Исследователь",desc:"Изучи пять персонажей.",check:()=>state.viewed.length>=5},
+ {id:"ten",icon:"🔥",name:"Знаток Tokyo Revengers",desc:"Изучи десять персонажей.",check:()=>state.viewed.length>=10},
+ {id:"favorite",icon:"❤️",name:"Симпатия",desc:"Добавь персонажа в избранное.",check:()=>getFavorites().length>=1},
+ {id:"notes",icon:"✍️",name:"Летописец",desc:"Создай первую заметку.",check:()=>state.notes.length>=1},
+ {id:"collector",icon:"⭐",name:"Коллекционер",desc:"Добавь пять персонажей в избранное.",check:()=>getFavorites().length>=5}
+];
+
+function updateAchievements(){
+ achievements.forEach(a=>{
+  if(a.check()&&!state.achievements.includes(a.id)){
+   state.achievements.push(a.id);
+  }
+ });
+}
+
+function update(){
+ updateAchievements();
+ const el=id=>document.getElementById(id);
+ if(!el("dmViewed"))return;
+ el("dmViewed").textContent=state.viewed.length;
+ el("dmFavorites").textContent=getFavorites().length;
+ el("dmNotes").textContent=state.notes.length;
+ el("dmAchievements").textContent=state.achievements.length;
+ el("dmAchievementList").innerHTML=achievements.map(a=>{
+  const unlocked=state.achievements.includes(a.id);
+  return `<div class="dm-achievement ${unlocked?"":"locked"}">
+   <div class="icon">${a.icon}</div>
+   <div><b>${a.name}</b><small>${a.desc}</small>
+   <small>${unlocked?"✓ Получено":"🔒 Не получено"}</small></div>
+  </div>`;
+ }).join("");
+ renderNotes();
+}
+
+function fillSelects(){
+ const list=getPeople();
+ ["dmCompareA","dmCompareB","dmNoteCharacter"].forEach((id,index)=>{
+  const select=document.getElementById(id);
+  if(!select)return;
+  select.innerHTML=list.map(p=>`<option value="${p.id}">${escapeHTML(p.name)}</option>`).join("");
+  if(index===1&&list.length>1)select.selectedIndex=1;
+ });
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+window.dmCompare=function(){
+ const list=getPeople();
+ const a=list[Number(document.getElementById("dmCompareA").value)];
+ const b=list[Number(document.getElementById("dmCompareB").value)];
+ const box=document.getElementById("dmCompareResult");
+ if(!a||!b){box.textContent="Недостаточно данных для сравнения.";return;}
+ if(a.id===b.id){box.textContent="Выбери двух разных персонажей.";return;}
+ box.innerHTML=`
+ <div class="dm-result">
+  <h3>${escapeHTML(a.name)} VS ${escapeHTML(b.name)}</h3>
+  <div class="dm-grid">
+   <div><b>${escapeHTML(a.name)}</b><p>${escapeHTML(a.gang)}</p><small>${escapeHTML(a.role)}</small></div>
+   <div><b>${escapeHTML(b.name)}</b><p>${escapeHTML(b.gang)}</p><small>${escapeHTML(b.role)}</small></div>
+  </div>
+  <p style="color:#aaa;margin-top:15px">Сравнение основано на принадлежности и описании персонажей в базе сайта. Это не официальная оценка силы.</p>
+ </div>`;
+};
+
+window.dmSaveNote=function(){
+ const list=getPeople();
+ const id=Number(document.getElementById("dmNoteCharacter").value);
+ const person=list.find(p=>p.id===id);
+ const text=document.getElementById("dmNoteText").value.trim();
+ if(!person){alert("Персонаж не найден.");return;}
+ if(!text){alert("Сначала напиши заметку.");return;}
+ state.notes.unshift({
+  id:Date.now(),
+  character:person.name,
+  text:text
+ });
+ document.getElementById("dmNoteText").value="";
+ save();
+};
+
+function renderNotes(){
+ const box=document.getElementById("dmNoteList");
+ if(!box)return;
+ if(!state.notes.length){
+  box.innerHTML='<p style="color:#888">Пока заметок нет.</p>';
+  return;
+ }
+ box.innerHTML=state.notes.map(n=>`
+ <div class="dm-note">
+  <button class="dm-btn secondary" onclick="dmDeleteNote(${n.id})">Удалить</button>
+  <b>${escapeHTML(n.character)}</b>
+  <p>${escapeHTML(n.text)}</p>
+ </div>`).join("");
+}
+
+window.dmDeleteNote=function(id){
+ state.notes=state.notes.filter(n=>n.id!==id);
+ save();
+};
+
+function hookProfiles(){
+ if(typeof window.profile!=="function")return;
+ const original=window.profile;
+ if(original.dmHooked)return;
+ const wrapped=function(i){
+  if(!state.viewed.includes(Number(i))){
+   state.viewed.push(Number(i));
+   save();
+  }
+  return original.apply(this,arguments);
+ };
+ wrapped.dmHooked=true;
+ window.profile=wrapped;
+}
+
+fillSelects();
+hookProfiles();
+update();
+
+})();
+</script>
+
+
+<style>
+.dm3{max-width:1200px;margin:25px auto;padding:18px;color:#eee}
+.dm3-panel{background:#111;border:1px solid #303030;border-radius:16px;padding:18px;margin:14px 0}
+.dm3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.dm3-card{background:linear-gradient(145deg,#191919,#090909);border:1px solid #383838;border-radius:14px;padding:16px}
+.dm3-card h3{color:#ff4053;margin:0 0 8px}
+.dm3-card p{color:#aaa;font-size:13px;line-height:1.6}
+.dm3-tag{display:inline-block;background:#45111a;color:#ff8792;padding:5px 9px;border-radius:7px;font-size:11px;margin:3px}
+.dm3-btn{background:#c0192e;color:white;border:0;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:bold}
+.dm3-btn.alt{background:#282828;border:1px solid #444}
+.dm3-input{width:100%;padding:12px;background:#090909;color:white;border:1px solid #444;border-radius:9px;margin:7px 0;box-sizing:border-box}
+.dm3-bar{height:8px;background:#333;border-radius:10px;overflow:hidden;margin:10px 0}
+.dm3-bar span{display:block;height:100%;background:#e21c37}
+.dm3-rank{font-size:25px;font-weight:900;color:#ff4053}
+.dm3-result{font-size:20px;text-align:center;padding:25px;background:#1a1a1a;border-radius:15px;margin-top:12px}
+</style>
+
+<section class="dm3">
+ <h2>♛ БАНДЫ И ОРГАНИЗАЦИИ</h2>
+ <div class="dm3-grid" id="dm3Gangs"></div>
+</section>
+
+<section class="dm3">
+ <h2>⚔ РЕЙТИНГ ПЕРСОНАЖЕЙ</h2>
+ <div class="dm3-panel">
+  <p style="color:#aaa">Пользовательская оценка персонажей. Это не официальный рейтинг силы.</p>
+  <div id="dm3Rating"></div>
+ </div>
+</section>
+
+<section class="dm3">
+ <h2>🎲 СЛУЧАЙНЫЙ ПЕРСОНАЖ</h2>
+ <div class="dm3-panel">
+  <button class="dm3-btn" onclick="dm3Random()">ВЫБРАТЬ ПЕРСОНАЖА</button>
+  <div class="dm3-result" id="dm3RandomResult">Нажми кнопку, чтобы открыть случайное досье.</div>
+ </div>
+</section>
+
+<section class="dm3">
+ <h2>🏅 СИСТЕМА РАНГОВ</h2>
+ <div class="dm3-panel">
+  <div class="dm3-rank" id="dm3Rank">НОВИЧОК</div>
+  <p id="dm3RankText">Начни изучать персонажей.</p>
+  <div class="dm3-bar"><span id="dm3Progress" style="width:0%"></span></div>
+  <small id="dm3ProgressText">0 / 5 изученных персонажей</small>
+ </div>
+</section>
+
+<section class="dm3">
+ <h2>🛠 ПАНЕЛЬ УПРАВЛЕНИЯ КАТАЛОГОМ</h2>
+ <div class="dm3-panel">
+  <p style="color:#aaa">Добавляй собственные заметки-карточки. Они сохраняются локально на устройстве.</p>
+  <input class="dm3-input" id="dm3CustomName" placeholder="Название персонажа или организации">
+  <input class="dm3-input" id="dm3CustomGroup" placeholder="Банда / организация">
+  <textarea class="dm3-input" id="dm3CustomDescription" placeholder="Описание" style="min-height:90px"></textarea>
+  <button class="dm3-btn" onclick="dm3AddCustom()">ДОБАВИТЬ В МОЙ КАТАЛОГ</button>
+  <div id="dm3CustomList" style="margin-top:15px"></div>
+ </div>
+</section>
+
+<script>
+(function(){
+"use strict";
+
+const storageKey="dark_mikey_expansion_3";
+let custom=[];
+let ratings={};
+
+try{
+ const data=JSON.parse(localStorage.getItem(storageKey)||"{}");
+ custom=data.custom||[];
+ ratings=data.ratings||{};
+}catch(e){}
+
+const gangInfo=[
+ ["Tokyo Manji Gang","Toman","Банда, вокруг которой строится значительная часть истории.","東京卍會"],
+ ["Moebius","Moebius","Одна из группировок, участвующих в ранних конфликтах.","愛美愛主"],
+ ["Valhalla","Valhalla","Организация, связанная с важными событиями прошлого.","芭流覇羅"],
+ ["Black Dragon","Black Dragon","Организация с историей нескольких поколений.","黒龍"],
+ ["Tenjiku","Tenjiku","Сильная группировка, выступающая против Toman.","天竺"],
+ ["Bonten","Bonten","Организация из одной из альтернативных временных линий.","梵天"],
+ ["Brahman","Brahman","Группировка поздней части истории манги.","梵"],
+ ["Rokuhara Tandai","Rokuhara Tandai","Одна из крупных организаций поздних арок.","六破羅単代"]
+];
+
+function people(){
+ if(typeof window.people!=="undefined"&&Array.isArray(window.people)){
+  return window.people.map((p,i)=>({id:i,name:String(p[0]||"Неизвестный"),group:String(p[3]||"Неизвестно"),role:String(p[4]||"Персонаж")}));
+ }
+ return [];
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function save(){
+ localStorage.setItem(storageKey,JSON.stringify({custom,ratings}));
+}
+
+function renderGangs(){
+ const box=document.getElementById("dm3Gangs");
+ box.innerHTML=gangInfo.map(g=>`
+ <div class="dm3-card">
+  <span class="dm3-tag">${escapeHTML(g[3])}</span>
+  <h3>${escapeHTML(g[0])}</h3>
+  <p>${escapeHTML(g[2])}</p>
+  <small style="color:#777">${escapeHTML(g[1])}</small>
+ </div>`).join("");
+}
+
+function renderRating(){
+ const list=people();
+ const box=document.getElementById("dm3Rating");
+ if(!list.length){box.textContent="Каталог персонажей не найден.";return;}
+ box.innerHTML=list.map(p=>{
+  const value=Number(ratings[p.id]||0);
+  return `<div class="dm3-card" style="margin-bottom:10px">
+   <b>${escapeHTML(p.name)}</b>
+   <p>${escapeHTML(p.group)}</p>
+   <strong style="color:#ff4053">${value}/10</strong>
+   <div class="dm3-bar"><span style="width:${value*10}%"></span></div>
+   <button class="dm3-btn alt" onclick="dm3Rate(${p.id},1)">+1</button>
+   <button class="dm3-btn alt" onclick="dm3Rate(${p.id},-1)">-1</button>
+  </div>`;
+ }).join("");
+}
+
+window.dm3Rate=function(id,delta){
+ ratings[id]=Math.max(0,Math.min(10,Number(ratings[id]||0)+delta));
+ save();
+ renderRating();
+};
+
+window.dm3Random=function(){
+ const list=people();
+ const box=document.getElementById("dm3RandomResult");
+ if(!list.length){box.textContent="Каталог персонажей не найден.";return;}
+ const p=list[Math.floor(Math.random()*list.length)];
+ box.innerHTML=`<h2>${escapeHTML(p.name)}</h2>
+ <p>${escapeHTML(p.group)}</p>
+ <p style="color:#aaa">${escapeHTML(p.role)}</p>
+ <button class="dm3-btn" onclick="dm3Open(${p.id})">ОТКРЫТЬ ДОСЬЕ</button>`;
+};
+
+window.dm3Open=function(id){
+ if(typeof window.profile==="function")window.profile(id);
+ else alert("Функция открытия досье недоступна.");
+};
+
+window.dm3AddCustom=function(){
+ const name=document.getElementById("dm3CustomName").value.trim();
+ const group=document.getElementById("dm3CustomGroup").value.trim();
+ const description=document.getElementById("dm3CustomDescription").value.trim();
+ if(!name){alert("Введи название.");return;}
+ custom.unshift({id:Date.now(),name,group:group||"Не указано",description:description||"Описание отсутствует."});
+ save();
+ document.getElementById("dm3CustomName").value="";
+ document.getElementById("dm3CustomGroup").value="";
+ document.getElementById("dm3CustomDescription").value="";
+ renderCustom();
+};
+
+window.dm3DeleteCustom=function(id){
+ custom=custom.filter(x=>x.id!==id);
+ save();
+ renderCustom();
+};
+
+function renderCustom(){
+ const box=document.getElementById("dm3CustomList");
+ if(!custom.length){box.innerHTML='<p style="color:#888">Твой каталог пока пуст.</p>';return;}
+ box.innerHTML=custom.map(x=>`
+ <div class="dm3-card" style="margin-bottom:10px">
+  <button class="dm3-btn alt" style="float:right" onclick="dm3DeleteCustom(${x.id})">Удалить</button>
+  <h3>${escapeHTML(x.name)}</h3>
+  <span class="dm3-tag">${escapeHTML(x.group)}</span>
+  <p>${escapeHTML(x.description)}</p>
+ </div>`).join("");
+}
+
+function renderRank(){
+ let count=0;
+ try{
+  const data=JSON.parse(localStorage.getItem("dark_mikey_expansion_2")||"{}");
+  count=(data.viewed||[]).length;
+ }catch(e){}
+ const ranks=[
+  [0,"НОВИЧОК","Ты только начинаешь изучение."],
+  [5,"ИССЛЕДОВАТЕЛЬ","Ты уже знаешь основных персонажей."],
+  [10,"ЗНАТОК","Ты хорошо изучил каталог."],
+  [20,"ЭКСПЕРТ","Ты изучил большую часть каталога."],
+  [35,"ЛЕГЕНДА","Ты настоящий знаток Tokyo Revengers."]
+ ];
+ let current=ranks[0];
+ for(const r of ranks){if(count>=r[0])current=r;}
+ const next=ranks.find(r=>r[0]>count);
+ document.getElementById("dm3Rank").textContent=current[1];
+ document.getElementById("dm3RankText").textContent=current[2];
+ const target=next?next[0]:current[0];
+ const percent=next?Math.min(100,count/target*100):100;
+ document.getElementById("dm3Progress").style.width=percent+"%";
+ document.getElementById("dm3ProgressText").textContent=next?`${count} / ${next[0]} изученных персонажей до следующего ранга`:`Максимальный ранг достигнут. Изучено: ${count}`;
+}
+
+renderGangs();
+renderRating();
+renderCustom();
+renderRank();
+
+})();
+</script>
+
+
+<style>
+.dm4{max-width:1200px;margin:25px auto;padding:18px;color:#eee}
+.dm4-panel{background:#111;border:1px solid #303030;border-radius:16px;padding:18px;margin:15px 0}
+.dm4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.dm4-card{background:#191919;border:1px solid #333;border-radius:13px;padding:16px}
+.dm4-title{color:#ff4053;font-weight:900;font-size:20px}
+.dm4-btn{background:#bd152b;color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;margin:5px 3px;cursor:pointer}
+.dm4-btn.alt{background:#292929;border:1px solid #444}
+.dm4-option{display:block;width:100%;text-align:left;background:#1d1d1d;color:white;border:1px solid #393939;padding:13px;border-radius:9px;margin:8px 0;cursor:pointer}
+.dm4-option:hover{border-color:#e52b43}
+.dm4-input{box-sizing:border-box;width:100%;padding:12px;background:#080808;border:1px solid #444;color:white;border-radius:9px;margin:7px 0}
+.dm4-progress{height:9px;background:#333;border-radius:20px;overflow:hidden;margin:12px 0}
+.dm4-progress span{display:block;height:100%;background:#e21b38}
+.dm4-big{font-size:35px;color:#ff4053;font-weight:900}
+.dm4-log{padding:13px;border-left:3px solid #d21c34;background:#191919;margin:10px 0;border-radius:5px}
+</style>
+
+<section class="dm4">
+ <h2>🧠 ЭКЗАМЕН TOKYO REVENGERS</h2>
+ <div class="dm4-panel">
+  <div id="dm4Quiz">
+   <p>Проверь, насколько хорошо ты знаешь вселенную Tokyo Revengers.</p>
+   <button class="dm4-btn" onclick="dm4StartQuiz()">НАЧАТЬ ЭКЗАМЕН</button>
+  </div>
+ </div>
+</section>
+
+<section class="dm4">
+ <h2>🔍 УГАДАЙ ПЕРСОНАЖА</h2>
+ <div class="dm4-panel">
+  <div id="dm4Guess">
+   <p>Попробуй определить персонажа по подсказкам.</p>
+   <button class="dm4-btn" onclick="dm4StartGuess()">НАЧАТЬ</button>
+  </div>
+ </div>
+</section>
+
+<section class="dm4">
+ <h2>🏆 ТУРНИР ПЕРСОНАЖЕЙ</h2>
+ <div class="dm4-panel">
+  <p style="color:#aaa">Голосуй за любимого персонажа. Результаты сохраняются на этом устройстве.</p>
+  <div id="dm4Tournament"></div>
+ </div>
+</section>
+
+<section class="dm4">
+ <h2>📔 ДНЕВНИК ИССЛЕДОВАТЕЛЯ</h2>
+ <div class="dm4-panel">
+  <input class="dm4-input" id="dm4LogTitle" placeholder="Название записи">
+  <textarea class="dm4-input" id="dm4LogText" placeholder="Твоя запись..." style="min-height:100px"></textarea>
+  <button class="dm4-btn" onclick="dm4AddLog()">СОХРАНИТЬ ЗАПИСЬ</button>
+  <div id="dm4Logs"></div>
+ </div>
+</section>
+
+<section class="dm4">
+ <h2>⚡ УРОВЕНЬ АКТИВНОСТИ</h2>
+ <div class="dm4-panel">
+  <div class="dm4-big" id="dm4Level">1</div>
+  <b>УРОВЕНЬ ИССЛЕДОВАТЕЛЯ</b>
+  <div class="dm4-progress"><span id="dm4XPBar" style="width:0%"></span></div>
+  <p id="dm4XPText">0 XP</p>
+  <small style="color:#888">Опыт начисляется за прохождение викторин и игровые активности.</small>
+ </div>
+</section>
+
+<script>
+(function(){
+"use strict";
+
+const KEY="dark_mikey_expansion_4";
+let data={xp:0,logs:[],votes:{},quizBest:0};
+
+try{
+ data={...data,...JSON.parse(localStorage.getItem(KEY)||"{}")};
+}catch(e){}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ renderXP();
+}
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function addXP(n){
+ data.xp+=n;
+ save();
+}
+
+const questions=[
+ {q:"Как зовут главного героя?",a:["Такэмичи Ханагаки","Мандзиро Сано","Кэн Рюгудзи","Кэйсукэ Бадзи"],c:0},
+ {q:"Какое прозвище у Мандзиро Сано?",a:["Дракен","Майки","Мицуя","Казутора"],c:1},
+ {q:"Как зовут Дракена?",a:["Такэоми","Кэн Рюгудзи","Хаккай","Изана"],c:1},
+ {q:"Как называется банда Майки?",a:["Tenjiku","Moebius","Tokyo Manji Gang","Valhalla"],c:2},
+ {q:"Кто является главным героем истории?",a:["Такэмичи","Смайли","Санзу","Коконои"],c:0},
+ {q:"Как зовут младшего брата Майки?",a:["Синъитиро Сано","Тайдзю Сиба","Ран Хайтани","Наото Татибана"],c:0},
+ {q:"Кто является сестрой Хины?",a:["Эмма","Юзуха","Сэндзю","Аканэ"],c:0},
+ {q:"Как зовут одного из основателей Toman?",a:["Бадзи","Какутё","Кисаки","Коконои"],c:0},
+ {q:"Как называется банда Изаны?",a:["Black Dragon","Tenjiku","Valhalla","Bonten"],c:1},
+ {q:"Как зовут близкого друга Такэмичи?",a:["Наото Татибана","Ран Хайтани","Саут Тэрадзима","Ханма"],c:0}
+];
+
+let quiz=[],qIndex=0,score=0,answered=false;
+
+window.dm4StartQuiz=function(){
+ quiz=questions.slice().sort(()=>Math.random()-.5).slice(0,7);
+ qIndex=0;
+ score=0;
+ answered=false;
+ renderQuestion();
+};
+
+function renderQuestion(){
+ const box=document.getElementById("dm4Quiz");
+ if(qIndex>=quiz.length){
+  const xp=score*10;
+  addXP(xp);
+  data.quizBest=Math.max(data.quizBest,score);
+  save();
+  box.innerHTML=`<div class="dm4-big">${score}/${quiz.length}</div>
+  <h3>ЭКЗАМЕН ЗАВЕРШЁН</h3>
+  <p>Получено опыта: +${xp} XP</p>
+  <p>Лучший результат: ${data.quizBest}</p>
+  <button class="dm4-btn" onclick="dm4StartQuiz()">ПРОЙТИ ЕЩЁ РАЗ</button>`;
+  return;
+ }
+ const q=quiz[qIndex];
+ box.innerHTML=`<p style="color:#aaa">ВОПРОС ${qIndex+1} ИЗ ${quiz.length}</p>
+ <div class="dm4-progress"><span style="width:${qIndex/quiz.length*100}%"></span></div>
+ <h3>${esc(q.q)}</h3>
+ ${q.a.map((a,i)=>`<button class="dm4-option" onclick="dm4Answer(${i})">${esc(a)}</button>`).join("")}
+ <p id="dm4Feedback"></p>`;
+}
+
+window.dm4Answer=function(index){
+ if(answered)return;
+ answered=true;
+ const correct=quiz[qIndex].c===index;
+ if(correct)score++;
+ document.getElementById("dm4Feedback").textContent=correct?"✓ Правильно!":"✗ Неправильно. Правильный ответ: "+quiz[qIndex].a[quiz[qIndex].c];
+ document.querySelectorAll("#dm4Quiz .dm4-option").forEach(b=>b.disabled=true);
+ const button=document.createElement("button");
+ button.className="dm4-btn";
+ button.textContent="СЛЕДУЮЩИЙ ВОПРОС";
+ button.onclick=()=>{qIndex++;answered=false;renderQuestion();};
+ document.getElementById("dm4Quiz").appendChild(button);
+};
+
+const characters=[
+ {name:"Мандзиро Сано",hint:["Его прозвище — Майки.","Он лидер Toman.","Его семья связана с боевыми искусствами."]},
+ {name:"Кэн Рюгудзи",hint:["Его знают как Дракена.","Он близкий друг Майки.","Он занимает важное место в Toman."]},
+ {name:"Такэмичи Ханагаки",hint:["Он главный герой.","Он пытается изменить будущее.","Его называют героем плачущим."]},
+ {name:"Кэйсукэ Бадзи",hint:["Он один из основателей Toman.","Он связан с Первым отрядом.","Его дружба с Тидзюю важна для сюжета."]},
+ {name:"Такэоми Акаси",hint:["Он связан с Brahman.","Его сестра — Сэндзю.","Он появляется в поздних арках манги."]}
+];
+
+let currentGuess=null,guessIndex=0;
+
+window.dm4StartGuess=function(){
+ currentGuess=characters[Math.floor(Math.random()*characters.length)];
+ guessIndex=0;
+ renderGuess();
+};
+
+function renderGuess(){
+ const box=document.getElementById("dm4Guess");
+ box.innerHTML=`<p>ПОДСКАЗКА ${guessIndex+1} ИЗ 3</p>
+ <div class="dm4-log">${esc(currentGuess.hint[guessIndex])}</div>
+ <input id="dm4GuessInput" class="dm4-input" placeholder="Имя персонажа">
+ <button class="dm4-btn" onclick="dm4CheckGuess()">ПРОВЕРИТЬ</button>
+ <button class="dm4-btn alt" onclick="dm4NextHint()">СЛЕДУЮЩАЯ ПОДСКАЗКА</button>
+ <p id="dm4GuessFeedback"></p>`;
+}
+
+window.dm4CheckGuess=function(){
+ const input=document.getElementById("dm4GuessInput").value.trim().toLowerCase();
+ const answer=currentGuess.name.toLowerCase();
+ const feedback=document.getElementById("dm4GuessFeedback");
+ if(input===answer){
+  feedback.textContent="Верно! +25 XP";
+  addXP(25);
+  setTimeout(dm4StartGuess,1200);
+ }else{
+  feedback.textContent="Пока неверно. Попробуй ещё раз.";
+ }
+};
+
+window.dm4NextHint=function(){
+ if(guessIndex<2){guessIndex++;renderGuess();}
+ else{
+  document.getElementById("dm4Guess").innerHTML=`<p>Ответ: ${esc(currentGuess.name)}</p><button class="dm4-btn" onclick="dm4StartGuess()">СЛЕДУЮЩИЙ ПЕРСОНАЖ</button>`;
+ }
+};
+
+function renderTournament(){
+ const box=document.getElementById("dm4Tournament");
+ const pairs=[
+  ["Майки","Дракен"],
+  ["Такэмичи","Бадзи"],
+  ["Мицуя","Чифую"],
+  ["Изана","Кисаки"]
+ ];
+ box.innerHTML=pairs.map((p,i)=>`
+ <div class="dm4-card" style="margin-bottom:12px">
+  <h3>${p[0]} VS ${p[1]}</h3>
+  <button class="dm4-btn" onclick="dm4Vote(${i},0)">${p[0]}</button>
+  <button class="dm4-btn alt" onclick="dm4Vote(${i},1)">${p[1]}</button>
+  <p id="dm4Votes${i}" style="color:#aaa"></p>
+ </div>`).join("");
+ pairs.forEach((p,i)=>renderVotes(i));
+}
+
+window.dm4Vote=function(pair,choice){
+ const key=String(pair);
+ if(!data.votes[key])data.votes[key]=[0,0];
+ data.votes[key][choice]++;
+ addXP(3);
+ renderVotes(pair);
+};
+
+function renderVotes(i){
+ const votes=data.votes[String(i)]||[0,0];
+ const el=document.getElementById("dm4Votes"+i);
+ if(el)el.textContent=`Голоса: ${votes[0]} : ${votes[1]}`;
+}
+
+window.dm4AddLog=function(){
+ const title=document.getElementById("dm4LogTitle").value.trim();
+ const text=document.getElementById("dm4LogText").value.trim();
+ if(!title||!text){alert("Заполни название и текст.");return;}
+ data.logs.unshift({id:Date.now(),title,text,date:new Date().toLocaleDateString("ru-RU")});
+ document.getElementById("dm4LogTitle").value="";
+ document.getElementById("dm4LogText").value="";
+ addXP(5);
+ renderLogs();
+};
+
+window.dm4DeleteLog=function(id){
+ data.logs=data.logs.filter(x=>x.id!==id);
+ save();
+ renderLogs();
+};
+
+function renderLogs(){
+ document.getElementById("dm4Logs").innerHTML=data.logs.map(x=>`
+ <div class="dm4-log">
+  <button class="dm4-btn alt" onclick="dm4DeleteLog(${x.id})">Удалить</button>
+  <b>${esc(x.title)}</b>
+  <small style="display:block;color:#888">${esc(x.date)}</small>
+  <p>${esc(x.text)}</p>
+ </div>`).join("")||'<p style="color:#888">Записей пока нет.</p>';
+}
+
+function renderXP(){
+ const level=Math.floor(data.xp/100)+1;
+ const progress=data.xp%100;
+ document.getElementById("dm4Level").textContent=level;
+ document.getElementById("dm4XPBar").style.width=progress+"%";
+ document.getElementById("dm4XPText").textContent=`${data.xp} XP · ${progress}/100 до следующего уровня`;
+}
+
+renderTournament();
+renderLogs();
+renderXP();
+
+})();
+</script>
+
+
+
+<style>
+.dm5{max-width:1200px;margin:25px auto;padding:18px;color:#eee}
+.dm5-panel{background:#111;border:1px solid #303030;border-radius:16px;padding:18px;margin:14px 0}
+.dm5-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.dm5-card{background:#191919;border:1px solid #383838;border-radius:13px;padding:15px;margin:10px 0}
+.dm5-input{box-sizing:border-box;width:100%;padding:12px;background:#080808;border:1px solid #444;color:white;border-radius:9px;margin:7px 0}
+.dm5-btn{background:#bd152c;color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer;margin:4px}
+.dm5-btn.alt{background:#292929;border:1px solid #444}
+.dm5-avatar{width:62px;height:62px;border-radius:50%;background:#a31329;display:grid;place-items:center;font-size:25px;font-weight:900;margin-bottom:12px}
+.dm5-muted{color:#999;font-size:13px}
+.dm5-post{background:#181818;border:1px solid #333;border-radius:13px;padding:16px;margin:12px 0}
+.dm5-comment{border-left:2px solid #b91a30;padding:8px 12px;margin:8px 0;background:#101010}
+.dm5-chat{height:250px;overflow-y:auto;background:#080808;border:1px solid #333;border-radius:10px;padding:12px}
+.dm5-message{padding:9px;margin:7px 0;background:#202020;border-radius:9px}
+.dm5-message.me{border-left:3px solid #e42b43}
+.dm5-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dm5-tabs button{flex:1}
+</style>
+
+<section class="dm5">
+ <h2>♟ DARK MIKEY COMMUNITY</h2>
+ <div class="dm5-panel">
+  <div class="dm5-tabs">
+   <button class="dm5-btn" onclick="dm5Tab('profile')">ПРОФИЛЬ</button>
+   <button class="dm5-btn alt" onclick="dm5Tab('feed')">ЛЕНТА</button>
+   <button class="dm5-btn alt" onclick="dm5Tab('chat')">ЧАТ</button>
+  </div>
+
+  <div id="dm5Profile">
+   <div id="dm5ProfileContent"></div>
+  </div>
+
+  <div id="dm5Feed" style="display:none">
+   <h3>НОВАЯ ПУБЛИКАЦИЯ</h3>
+   <textarea class="dm5-input" id="dm5PostText" placeholder="Поделись мыслями о Tokyo Revengers..." style="min-height:90px"></textarea>
+   <button class="dm5-btn" onclick="dm5Publish()">ОПУБЛИКОВАТЬ</button>
+   <div id="dm5Posts"></div>
+  </div>
+
+  <div id="dm5Chat" style="display:none">
+   <h3>ОБЩИЙ ЛОКАЛЬНЫЙ ЧАТ</h3>
+   <p class="dm5-muted">Сообщения доступны только в этом браузере.</p>
+   <div class="dm5-chat" id="dm5Messages"></div>
+   <input class="dm5-input" id="dm5MessageInput" placeholder="Сообщение...">
+   <button class="dm5-btn" onclick="dm5Send()">ОТПРАВИТЬ</button>
+  </div>
+ </div>
+</section>
+
+<script>
+(function(){
+"use strict";
+
+const KEY="dark_mikey_community_v1";
+let db={
+ user:null,
+ posts:[],
+ messages:[],
+ following:[]
+};
+
+try{
+ db={...db,...JSON.parse(localStorage.getItem(KEY)||"{}")};
+}catch(e){}
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(db));
+ }catch(e){
+  alert("Не удалось сохранить данные. Возможно, закончилось место в хранилище.");
+ }
+}
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+window.dm5Tab=function(tab){
+ ["profile","feed","chat"].forEach(x=>{
+  document.getElementById("dm5"+x.charAt(0).toUpperCase()+x.slice(1)).style.display=x===tab?"block":"none";
+ });
+ if(tab==="profile")renderProfile();
+ if(tab==="feed")renderPosts();
+ if(tab==="chat")renderMessages();
+};
+
+function renderProfile(){
+ const box=document.getElementById("dm5ProfileContent");
+ if(!db.user){
+  box.innerHTML=`
+   <h3>СОЗДАТЬ ПРОФИЛЬ</h3>
+   <input id="dm5Username" class="dm5-input" maxlength="24" placeholder="Имя пользователя">
+   <input id="dm5Bio" class="dm5-input" maxlength="120" placeholder="О себе">
+   <button class="dm5-btn" onclick="dm5Register()">СОЗДАТЬ АККАУНТ</button>
+   <p class="dm5-muted">Профиль локальный. Не используй настоящий пароль или личные данные.</p>`;
+  return;
+ }
+
+ box.innerHTML=`
+  <div class="dm5-avatar">${esc(db.user.name.charAt(0).toUpperCase())}</div>
+  <h2>${esc(db.user.name)}</h2>
+  <p>${esc(db.user.bio||"Пользователь DARK MIKEY")}</p>
+  <span class="dm5-muted">Локальный профиль</span>
+  <div class="dm5-grid">
+   <div class="dm5-card"><b>${db.posts.filter(p=>p.author===db.user.name).length}</b><p>Публикации</p></div>
+   <div class="dm5-card"><b>${db.following.length}</b><p>Подписки</p></div>
+  </div>
+  <h3>РЕДАКТИРОВАТЬ ПРОФИЛЬ</h3>
+  <input id="dm5EditBio" class="dm5-input" maxlength="120" value="${esc(db.user.bio||"")}" placeholder="О себе">
+  <button class="dm5-btn" onclick="dm5EditProfile()">СОХРАНИТЬ</button>
+  <button class="dm5-btn alt" onclick="dm5Logout()">ВЫЙТИ ИЗ ПРОФИЛЯ</button>`;
+}
+
+window.dm5Register=function(){
+ const name=document.getElementById("dm5Username").value.trim();
+ const bio=document.getElementById("dm5Bio").value.trim();
+ if(name.length<3){alert("Имя должно содержать минимум 3 символа.");return;}
+ if(!/^[\p{L}\p{N}_ -]+$/u.test(name)){alert("Используй буквы, цифры, пробелы и _.");return;}
+ db.user={name,bio};
+ save();
+ renderProfile();
+};
+
+window.dm5EditProfile=function(){
+ if(!db.user)return;
+ db.user.bio=document.getElementById("dm5EditBio").value.trim();
+ save();
+ renderProfile();
+};
+
+window.dm5Logout=function(){
+ if(!confirm("Выйти из профиля?"))return;
+ db.user=null;
+ save();
+ renderProfile();
+};
+
+window.dm5Publish=function(){
+ if(!db.user){alert("Сначала создай профиль.");dm5Tab("profile");return;}
+ const input=document.getElementById("dm5PostText");
+ const text=input.value.trim();
+ if(!text){alert("Напиши текст публикации.");return;}
+ if(text.length>1000){alert("Максимум 1000 символов.");return;}
+ db.posts.unshift({
+  id:Date.now(),
+  author:db.user.name,
+  text,
+  likes:[],
+  comments:[],
+  date:new Date().toLocaleString("ru-RU")
+ });
+ input.value="";
+ save();
+ renderPosts();
+};
+
+function renderPosts(){
+ const box=document.getElementById("dm5Posts");
+ if(!db.posts.length){
+  box.innerHTML='<p class="dm5-muted">Публикаций пока нет.</p>';
+  return;
+ }
+ box.innerHTML=db.posts.map(p=>`
+  <article class="dm5-post">
+   <b>${esc(p.author)}</b>
+   <p class="dm5-muted">${esc(p.date)}</p>
+   <p>${esc(p.text).replace(/\n/g,"<br>")}</p>
+   <button class="dm5-btn alt" onclick="dm5Like(${p.id})">♥ ${p.likes.length}</button>
+   <div>
+    ${(p.comments||[]).map(c=>`<div class="dm5-comment"><b>${esc(c.author)}</b><p>${esc(c.text)}</p></div>`).join("")}
+   </div>
+   <input class="dm5-input" id="dm5Comment${p.id}" placeholder="Комментарий">
+   <button class="dm5-btn" onclick="dm5Comment(${p.id})">ОТВЕТИТЬ</button>
+   ${db.user&&db.user.name===p.author?`<button class="dm5-btn alt" onclick="dm5Delete(${p.id})">УДАЛИТЬ</button>`:""}
+  </article>`).join("");
+}
+
+window.dm5Like=function(id){
+ if(!db.user){alert("Создай профиль.");return;}
+ const post=db.posts.find(p=>p.id===id);
+ if(!post)return;
+ if(post.likes.includes(db.user.name)){
+  post.likes=post.likes.filter(x=>x!==db.user.name);
+ }else{
+  post.likes.push(db.user.name);
+ }
+ save();
+ renderPosts();
+};
+
+window.dm5Comment=function(id){
+ if(!db.user){alert("Создай профиль.");return;}
+ const input=document.getElementById("dm5Comment"+id);
+ const text=input.value.trim();
+ if(!text)return;
+ const post=db.posts.find(p=>p.id===id);
+ if(!post)return;
+ post.comments.push({author:db.user.name,text});
+ save();
+ renderPosts();
+};
+
+window.dm5Delete=function(id){
+ const post=db.posts.find(p=>p.id===id);
+ if(!post||!db.user||post.author!==db.user.name)return;
+ if(!confirm("Удалить публикацию?"))return;
+ db.posts=db.posts.filter(p=>p.id!==id);
+ save();
+ renderPosts();
+};
+
+window.dm5Send=function(){
+ if(!db.user){alert("Сначала создай профиль.");return;}
+ const input=document.getElementById("dm5MessageInput");
+ const text=input.value.trim();
+ if(!text)return;
+ if(text.length>500){alert("Максимум 500 символов.");return;}
+ db.messages.push({
+  id:Date.now(),
+  author:db.user.name,
+  text,
+  date:new Date().toLocaleTimeString("ru-RU")
+ });
+ input.value="";
+ save();
+ renderMessages();
+};
+
+function renderMessages(){
+ const box=document.getElementById("dm5Messages");
+ box.innerHTML=db.messages.map(m=>`
+  <div class="dm5-message ${db.user&&m.author===db.user.name?"me":""}">
+   <b>${esc(m.author)}</b>
+   <small style="color:#888"> ${esc(m.date)}</small>
+   <p>${esc(m.text)}</p>
+  </div>`).join("")||'<p class="dm5-muted">Сообщений пока нет.</p>';
+ box.scrollTop=box.scrollHeight;
+}
+
+renderProfile();
+renderPosts();
+renderMessages();
+
+})();
+</script>
+
+
+
+<style>
+.dm6{max-width:1100px;margin:30px auto;padding:18px;color:#eee;font-family:inherit}
+.dm6-panel{background:#111;border:1px solid #333;border-radius:16px;padding:18px;margin:14px 0}
+.dm6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.dm6-input{box-sizing:border-box;width:100%;padding:13px;background:#080808;border:1px solid #444;color:white;border-radius:9px;margin:7px 0}
+.dm6-btn{background:#bd152c;color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer;margin:4px}
+.dm6-btn.alt{background:#282828;border:1px solid #444}
+.dm6-card{background:#191919;border:1px solid #363636;border-radius:12px;padding:15px;margin:12px 0}
+.dm6-muted{color:#999;font-size:13px}
+.dm6-title{color:#ff4053;font-weight:900}
+.dm6-status{padding:10px;border-radius:8px;background:#1a1a1a;color:#aaa;margin:10px 0}
+.dm6-post{border-bottom:1px solid #333;padding:12px 0}
+.dm6-chat{height:300px;overflow:auto;background:#080808;border:1px solid #333;border-radius:10px;padding:12px}
+.dm6-message{background:#1b1b1b;padding:10px;border-radius:9px;margin:8px 0}
+.dm6-message small{color:#999}
+.dm6-comment{border-left:2px solid #b51a30;padding:8px 12px;margin:8px 0;background:#151515}
+.dm6-hidden{display:none!important}
+</style>
+
+<section class="dm6">
+ <h2 class="dm6-title">♛ DARK MIKEY ONLINE</h2>
+ <p class="dm6-muted">Общее сообщество Tokyo Revengers</p>
+
+ <div class="dm6-panel">
+  <div id="dm6Status" class="dm6-status">Подключение...</div>
+
+  <div id="dm6Auth">
+   <h3>АККАУНТ</h3>
+   <input id="dm6Username" class="dm6-input" maxlength="24" placeholder="Имя пользователя">
+   <input id="dm6Email" class="dm6-input" type="email" placeholder="Электронная почта">
+   <input id="dm6Password" class="dm6-input" type="password" minlength="8" placeholder="Пароль (минимум 8 символов)">
+   <div>
+    <button class="dm6-btn" onclick="dm6Register()">РЕГИСТРАЦИЯ</button>
+    <button class="dm6-btn alt" onclick="dm6Login()">ВОЙТИ</button>
+   </div>
+   <p class="dm6-muted">Используй действующую почту. Не используй пароль от других аккаунтов.</p>
+  </div>
+
+  <div id="dm6Account" class="dm6-hidden">
+   <h3>ТВОЙ ПРОФИЛЬ</h3>
+   <div id="dm6Profile"></div>
+   <button class="dm6-btn alt" onclick="dm6Logout()">ВЫЙТИ</button>
+  </div>
+ </div>
+
+ <div class="dm6-grid">
+  <div class="dm6-panel">
+   <h3>◈ ЛЕНТА</h3>
+   <textarea id="dm6PostText" class="dm6-input" maxlength="2000" placeholder="Что думаешь о Tokyo Revengers?"></textarea>
+   <button class="dm6-btn" onclick="dm6Publish()">ОПУБЛИКОВАТЬ</button>
+   <button class="dm6-btn alt" onclick="dm6LoadPosts()">ОБНОВИТЬ</button>
+   <div id="dm6Posts"></div>
+  </div>
+
+  <div class="dm6-panel">
+   <h3>◈ ОБЩИЙ ЧАТ</h3>
+   <div id="dm6Messages" class="dm6-chat"></div>
+   <input id="dm6Message" class="dm6-input" maxlength="1000" placeholder="Напиши сообщение...">
+   <button class="dm6-btn" onclick="dm6SendMessage()">ОТПРАВИТЬ</button>
+   <button class="dm6-btn alt" onclick="dm6LoadMessages()">ОБНОВИТЬ</button>
+  </div>
+ </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+
+<script>
+(function(){
+"use strict";
+
+/* ВСТАВЬ СВОИ ДАННЫЕ SUPABASE */
+const SUPABASE_URL="ВСТАВЬ_PROJECT_URL";
+const SUPABASE_KEY="ВСТАВЬ_PUBLISHABLE_KEY";
+
+const statusBox=document.getElementById("dm6Status");
+
+if(!window.supabase){
+ statusBox.textContent="Не удалось загрузить библиотеку Supabase.";
+ return;
+}
+
+if(
+ SUPABASE_URL.includes("ВСТАВЬ")||
+ SUPABASE_KEY.includes("ВСТАВЬ")
+){
+ statusBox.textContent="Сначала настрой SUPABASE_URL и SUPABASE_KEY.";
+ return;
+}
+
+const client=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let currentUser=null;
+let realtimeChannel=null;
+
+function status(text){
+ statusBox.textContent=text;
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function getInput(id){
+ return document.getElementById(id).value.trim();
+}
+
+function showAccount(user){
+ currentUser=user;
+ document.getElementById("dm6Auth").classList.toggle("dm6-hidden",!!user);
+ document.getElementById("dm6Account").classList.toggle("dm6-hidden",!user);
+
+ if(user){
+  document.getElementById("dm6Profile").textContent=
+   user.email||"Авторизованный пользователь";
+ }
+}
+
+async function ensureProfile(user){
+ const {data:existing,error:readError}=await client
+  .from("dm6_profiles")
+  .select("id,username,bio")
+  .eq("id",user.id)
+  .maybeSingle();
+
+ if(readError)throw readError;
+ if(existing)return existing;
+
+ let username=String(
+  user.user_metadata?.username||
+  ("user_"+user.id.slice(0,8))
+ ).trim().slice(0,24);
+
+ if(username.length<3){
+  username="user_"+user.id.slice(0,8);
+ }
+
+ const {data,error}=await client
+  .from("dm6_profiles")
+  .insert({
+   id:user.id,
+   username:username,
+   bio:""
+  })
+  .select()
+  .single();
+
+ if(error)throw error;
+ return data;
+}
+
+async function refreshAuth(){
+ const {data,error}=await client.auth.getSession();
+ if(error){
+  status("Ошибка авторизации: "+error.message);
+  return;
+ }
+
+ const user=data.session?.user||null;
+ showAccount(user);
+
+ if(user){
+  try{
+   const profile=await ensureProfile(user);
+   document.getElementById("dm6Profile").textContent=
+    "@"+profile.username+" · "+user.email;
+   status("Ты вошёл в DARK MIKEY ONLINE.");
+   await Promise.all([dm6LoadPosts(),dm6LoadMessages()]);
+  }catch(e){
+   status("Ошибка профиля: "+e.message);
+  }
+ }else{
+  status("Войди или зарегистрируй аккаунт.");
+  await dm6LoadPosts();
+  document.getElementById("dm6Messages").textContent=
+   "Войди в аккаунт, чтобы читать общий чат.";
+ }
+}
+
+window.dm6Register=async function(){
+ const username=getInput("dm6Username");
+ const email=getInput("dm6Email");
+ const password=getInput("dm6Password");
+
+ if(username.length<3||username.length>24){
+  alert("Имя должно содержать от 3 до 24 символов.");
+  return;
+ }
+ if(!/^[\p{L}\p{N}_]+$/u.test(username)){
+  alert("В имени разрешены буквы, цифры и знак _.");
+  return;
+ }
+ if(!email||password.length<8){
+  alert("Проверь почту и пароль. Минимум 8 символов.");
+  return;
+ }
+
+ status("Создание аккаунта...");
+
+ const {data,error}=await client.auth.signUp({
+  email,
+  password,
+  options:{
+   data:{username}
+  }
+ });
+
+ if(error){
+  status("Ошибка: "+error.message);
+  return;
+ }
+
+ if(data.session){
+  await refreshAuth();
+ }else{
+  status("Проверь почту и подтверди регистрацию, затем войди.");
+ }
+};
+
+window.dm6Login=async function(){
+ const email=getInput("dm6Email");
+ const password=getInput("dm6Password");
+
+ if(!email||!password){
+  alert("Заполни почту и пароль.");
+  return;
+ }
+
+ status("Выполняется вход...");
+
+ const {error}=await client.auth.signInWithPassword({
+  email,
+  password
+ });
+
+ if(error){
+  status("Ошибка входа: "+error.message);
+  return;
+ }
+
+ await refreshAuth();
+};
+
+window.dm6Logout=async function(){
+ const {error}=await client.auth.signOut();
+ if(error){
+  status("Ошибка выхода: "+error.message);
+  return;
+ }
+ showAccount(null);
+ status("Ты вышел из аккаунта.");
+};
+
+window.dm6Publish=async function(){
+ if(!currentUser){
+  alert("Сначала войди в аккаунт.");
+  return;
+ }
+
+ const body=getInput("dm6PostText");
+ if(!body)return;
+
+ status("Публикация...");
+
+ const {error}=await client
+  .from("dm6_posts")
+  .insert({
+   author_id:currentUser.id,
+   body
+  });
+
+ if(error){
+  status("Не удалось опубликовать: "+error.message);
+  return;
+ }
+
+ document.getElementById("dm6PostText").value="";
+ status("Публикация добавлена.");
+ await dm6LoadPosts();
+};
+
+window.dm6LoadPosts=async function(){
+ const box=document.getElementById("dm6Posts");
+ box.textContent="Загрузка публикаций...";
+
+ const {data,error}=await client
+  .from("dm6_posts")
+  .select(`
+   id,
+   body,
+   created_at,
+   author:dm6_profiles!dm6_posts_author_id_fkey(username)
+  `)
+  .order("created_at",{ascending:false})
+  .limit(40);
+
+ if(error){
+  box.textContent="Ошибка загрузки: "+error.message;
+  return;
+ }
+
+ if(!data.length){
+  box.textContent="Публикаций пока нет.";
+  return;
+ }
+
+ box.innerHTML=data.map(post=>`
+  <article class="dm6-post">
+   <b>@${escapeHTML(post.author?.username||"Пользователь")}</b>
+   <p class="dm6-muted">${new Date(post.created_at).toLocaleString("ru-RU")}</p>
+   <p>${escapeHTML(post.body).replace(/\n/g,"<br>")}</p>
+   <div id="dm6Comments${post.id}"></div>
+   <input class="dm6-input" id="dm6CommentInput${post.id}" maxlength="1000" placeholder="Комментарий">
+   <button class="dm6-btn alt" onclick="dm6Comment(${post.id})">КОММЕНТИРОВАТЬ</button>
+   ${currentUser&&currentUser.id===post.author_id?
+    `<button class="dm6-btn alt" onclick="dm6DeletePost(${post.id})">УДАЛИТЬ</button>`:""}
+  </article>
+ `).join("");
+
+ for(const post of data){
+  await dm6LoadComments(post.id);
+ }
+};
+
+window.dm6LoadComments=async function(postId){
+ const box=document.getElementById("dm6Comments"+postId);
+ if(!box)return;
+
+ const {data,error}=await client
+  .from("dm6_comments")
+  .select(`
+   id,
+   body,
+   created_at,
+   author:dm6_profiles!dm6_comments_author_id_fkey(username)
+  `)
+  .eq("post_id",postId)
+  .order("created_at",{ascending:true})
+  .limit(30);
+
+ if(error){
+  box.textContent="Не удалось загрузить комментарии.";
+  return;
+ }
+
+ box.innerHTML=data.map(comment=>`
+  <div class="dm6-comment">
+   <b>@${escapeHTML(comment.author?.username||"Пользователь")}</b>
+   <p>${escapeHTML(comment.body)}</p>
+  </div>
+ `).join("");
+};
+
+window.dm6Comment=async function(postId){
+ if(!currentUser){
+  alert("Войди в аккаунт.");
+  return;
+ }
+
+ const input=document.getElementById("dm6CommentInput"+postId);
+ const body=input.value.trim();
+ if(!body)return;
+
+ const {error}=await client
+  .from("dm6_comments")
+  .insert({
+   post_id:postId,
+   author_id:currentUser.id,
+   body
+  });
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ input.value="";
+ await dm6LoadComments(postId);
+};
+
+window.dm6DeletePost=async function(postId){
+ if(!currentUser)return;
+ if(!confirm("Удалить публикацию?"))return;
+
+ const {error}=await client
+  .from("dm6_posts")
+  .delete()
+  .eq("id",postId)
+  .eq("author_id",currentUser.id);
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ await dm6LoadPosts();
+};
+
+window.dm6SendMessage=async function(){
+ if(!currentUser){
+  alert("Войди в аккаунт.");
+  return;
+ }
+
+ const input=document.getElementById("dm6Message");
+ const body=input.value.trim();
+ if(!body)return;
+
+ const {error}=await client
+  .from("dm6_messages")
+  .insert({
+   author_id:currentUser.id,
+   body
+  });
+
+ if(error){
+  status("Ошибка отправки: "+error.message);
+  return;
+ }
+
+ input.value="";
+ await dm6LoadMessages();
+};
+
+window.dm6LoadMessages=async function(){
+ const box=document.getElementById("dm6Messages");
+
+ if(!currentUser){
+  box.textContent="Войди в аккаунт, чтобы читать общий чат.";
+  return;
+ }
+
+ const {data,error}=await client
+  .from("dm6_messages")
+  .select(`
+   id,
+   body,
+   created_at,
+   author:dm6_profiles!dm6_messages_author_id_fkey(username)
+  `)
+  .order("created_at",{ascending:true})
+  .limit(100);
+
+ if(error){
+  box.textContent="Ошибка загрузки чата: "+error.message;
+  return;
+ }
+
+ box.innerHTML=data.map(message=>`
+  <div class="dm6-message">
+   <b>@${escapeHTML(message.author?.username||"Пользователь")}</b>
+   <small>${new Date(message.created_at).toLocaleTimeString("ru-RU")}</small>
+   <p>${escapeHTML(message.body)}</p>
+  </div>
+ `).join("");
+
+ box.scrollTop=box.scrollHeight;
+};
+
+function startRealtime(){
+ if(realtimeChannel){
+  client.removeChannel(realtimeChannel);
+ }
+
+ realtimeChannel=client
+  .channel("dark-mikey-online")
+  .on("postgres_changes",{
+   event:"*",
+   schema:"public",
+   table:"dm6_posts"
+  },()=>dm6LoadPosts())
+  .on("postgres_changes",{
+   event:"*",
+   schema:"public",
+   table:"dm6_comments"
+  },()=>dm6LoadPosts())
+  .on("postgres_changes",{
+   event:"INSERT",
+   schema:"public",
+   table:"dm6_messages"
+  },()=>dm6LoadMessages())
+  .subscribe();
+}
+
+client.auth.onAuthStateChange(()=>{
+ setTimeout(refreshAuth,0);
+});
+
+startRealtime();
+refreshAuth();
+
+})();
+</script>
+
+
+<!-- =====================================================
+ DARK MIKEY — EXPANSION 7
+ ADMIN CONTROL CENTER
+ Вставить перед </body>
+===================================================== -->
+
+<style>
+#dm7-admin {
+  --bg:#090909;
+  --panel:#111;
+  --panel2:#171717;
+  --line:#292929;
+  --red:#e32332;
+  --text:#f4f4f4;
+  --muted:#929292;
+  position:relative;
+  z-index:100;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+#dm7-admin * {box-sizing:border-box}
+#dm7-admin button,#dm7-admin input,#dm7-admin textarea,#dm7-admin select {font:inherit}
+.dm7-launch {
+  position:fixed;right:16px;bottom:18px;z-index:9998;
+  background:var(--red);color:white;border:0;border-radius:50px;
+  padding:13px 19px;font-weight:900;box-shadow:0 5px 25px #e3233260;
+}
+.dm7-overlay {
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:#000e;overflow-y:auto;padding:14px;
+}
+.dm7-overlay.active {display:block}
+.dm7-shell {
+  max-width:1250px;margin:20px auto;background:var(--bg);
+  border:1px solid #333;border-radius:17px;min-height:85vh;
+  overflow:hidden;box-shadow:0 20px 80px #000;
+}
+.dm7-top {
+  padding:19px 22px;background:#111;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.dm7-brand {font-size:19px;font-weight:1000;letter-spacing:1px}
+.dm7-brand span {color:var(--red)}
+.dm7-close {
+  border:1px solid #444;background:#191919;color:white;
+  border-radius:9px;padding:9px 13px;
+}
+.dm7-layout {display:grid;grid-template-columns:220px 1fr;min-height:700px}
+.dm7-sidebar {padding:15px;background:#0d0d0d;border-right:1px solid var(--line)}
+.dm7-nav {
+  width:100%;display:flex;align-items:center;gap:10px;
+  text-align:left;padding:13px;margin:3px 0;border:0;border-radius:9px;
+  color:#aaa;background:transparent;cursor:pointer;font-weight:700;
+}
+.dm7-nav.active,.dm7-nav:hover {background:#281012;color:white}
+.dm7-nav.active {border-left:3px solid var(--red)}
+.dm7-content {padding:22px;min-width:0}
+.dm7-heading {font-size:25px;font-weight:950;margin:0 0 7px}
+.dm7-sub {color:var(--muted);font-size:13px;margin-bottom:22px}
+.dm7-stats {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+  margin-bottom:22px;
+}
+.dm7-stat {
+  background:var(--panel);border:1px solid var(--line);
+  padding:17px;border-radius:12px;
+}
+.dm7-stat small {color:var(--muted);display:block;margin-bottom:12px}
+.dm7-stat strong {font-size:27px}
+.dm7-card {
+  background:var(--panel);border:1px solid var(--line);
+  padding:17px;border-radius:12px;margin-bottom:15px;
+}
+.dm7-card h3 {margin:0 0 14px;font-size:16px}
+.dm7-row {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dm7-list {display:grid;gap:9px}
+.dm7-item {
+  background:var(--panel2);border:1px solid #292929;
+  padding:13px;border-radius:10px;overflow-wrap:anywhere;
+}
+.dm7-item-title {font-weight:800;margin-bottom:6px}
+.dm7-muted {color:var(--muted);font-size:12px}
+.dm7-actions {display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.dm7-btn {
+  padding:8px 11px;border:1px solid #3a3a3a;
+  border-radius:7px;background:#202020;color:white;cursor:pointer;
+  font-size:12px;font-weight:800;
+}
+.dm7-btn.red {background:#9e1722;border-color:#c92a37}
+.dm7-btn.green {background:#174d32;border-color:#287e4e}
+.dm7-btn:disabled {opacity:.4;cursor:not-allowed}
+.dm7-input,.dm7-select,.dm7-textarea {
+  width:100%;padding:12px;background:#090909;color:white;
+  border:1px solid #333;border-radius:8px;outline:none;margin:5px 0 10px;
+}
+.dm7-input:focus,.dm7-textarea:focus {border-color:var(--red)}
+.dm7-textarea {min-height:90px;resize:vertical}
+.dm7-search {margin-bottom:13px}
+.dm7-tabs {display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.dm7-tab {
+  background:#171717;color:#aaa;border:1px solid #333;
+  padding:9px 12px;border-radius:8px;
+}
+.dm7-tab.active {color:white;border-color:var(--red);background:#351014}
+.dm7-badge {
+  display:inline-block;padding:4px 8px;border-radius:20px;
+  background:#302020;color:#ff8790;font-size:10px;font-weight:900;
+}
+.dm7-empty {padding:25px;text-align:center;color:#777}
+.dm7-log {border-left:2px solid var(--red);padding:8px 12px;margin:10px 0;background:#151515}
+.dm7-toast {
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:10001;background:#222;color:white;padding:12px 18px;
+  border:1px solid #444;border-radius:10px;display:none;
+}
+.dm7-login {
+  max-width:420px;margin:70px auto;padding:25px;
+  background:#111;border:1px solid #333;border-radius:15px;
+}
+.dm7-login h2 {margin-top:0}
+.dm7-warning {font-size:12px;color:#e8a4a4;line-height:1.5}
+@media(max-width:750px) {
+  .dm7-layout {grid-template-columns:1fr}
+  .dm7-sidebar {
+    display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);
+    padding:8px;gap:5px;
+  }
+  .dm7-nav {white-space:nowrap;width:auto;padding:11px;font-size:12px}
+  .dm7-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dm7-content {padding:13px}
+  .dm7-heading {font-size:21px}
+  .dm7-shell {margin:0;border-radius:12px}
+  .dm7-overlay {padding:5px}
+}
+</style>
+
+<button class="dm7-launch" onclick="DM7.open()">⚙ ADMIN</button>
+
+<div id="dm7-admin" class="dm7-overlay">
+  <div class="dm7-shell">
+    <header class="dm7-top">
+      <div class="dm7-brand">DARK <span>MIKEY</span> / CONTROL CENTER</div>
+      <button class="dm7-close" onclick="DM7.close()">✕ Закрыть</button>
+    </header>
+
+    <div id="dm7-login-screen" class="dm7-login" style="display:none">
+      <h2>ADMIN ACCESS</h2>
+      <p class="dm7-muted">Локальная панель управления</p>
+      <input id="dm7-password" class="dm7-input" type="password" placeholder="Код доступа">
+      <button class="dm7-btn red" style="width:100%" onclick="DM7.login()">ВОЙТИ</button>
+      <p class="dm7-warning">
+        Важно: локальный код доступа не обеспечивает настоящую серверную защиту.
+        Не используй эту панель как публичную админку без backend.
+      </p>
+    </div>
+
+    <div id="dm7-main" class="dm7-layout" style="display:none">
+      <aside class="dm7-sidebar">
+        <button class="dm7-nav active" data-page="dashboard">▦ Обзор</button>
+        <button class="dm7-nav" data-page="posts">▤ Публикации</button>
+        <button class="dm7-nav" data-page="comments">▣ Комментарии</button>
+        <button class="dm7-nav" data-page="users">♙ Пользователи</button>
+        <button class="dm7-nav" data-page="search">⌕ Поиск</button>
+        <button class="dm7-nav" data-page="announcements">◈ Объявления</button>
+        <button class="dm7-nav" data-page="moderation">⚑ Модерация</button>
+        <button class="dm7-nav" data-page="logs">▧ Журнал</button>
+        <button class="dm7-nav" data-page="settings">⚙ Настройки</button>
+      </aside>
+
+      <main class="dm7-content" id="dm7-page"></main>
+    </div>
+  </div>
+</div>
+
+<div id="dm7-toast" class="dm7-toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+const KEY = "dark_mikey_admin_v7";
+
+const defaults = {
+  initialized:false,
+  password:"",
+  users:[],
+  posts:[],
+  comments:[],
+  announcements:[],
+  logs:[],
+  blocked:[],
+  hiddenPosts:[],
+  hiddenComments:[],
+  roles:{}
+};
+
+let state = load();
+let currentPage = "dashboard";
+let searchType = "all";
+
+function load(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    return saved ? {...defaults,...saved} : {...defaults};
+  } catch(e) {
+    return {...defaults};
+  }
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(state));
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[c]));
+}
+
+function id(){
+  return "dm7_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,8);
+}
+
+function toast(message){
+  const el=document.getElementById("dm7-toast");
+  el.textContent=message;
+  el.style.display="block";
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>el.style.display="none",2600);
+}
+
+function log(action,details){
+  state.logs.unshift({
+    id:id(),
+    action,
+    details,
+    date:new Date().toISOString()
+  });
+  state.logs=state.logs.slice(0,500);
+  save();
+}
+
+function seed(){
+  if(state.initialized) return;
+
+  state.users=[
+    {id:"u_admin",name:"DARK ADMIN",email:"admin@local",role:"owner",status:"active",created:new Date().toISOString()},
+    {id:"u_001",name:"TokyoUser",email:"tokyo@local",role:"user",status:"active",created:new Date().toISOString()},
+    {id:"u_002",name:"MikeyFan",email:"mikey@local",role:"moderator",status:"active",created:new Date().toISOString()}
+  ];
+
+  state.posts=[
+    {id:"p_001",author:"TokyoUser",text:"Добро пожаловать в сообщество DARK MIKEY!",status:"published",created:new Date().toISOString()},
+    {id:"p_002",author:"MikeyFan",text:"Какой ваш любимый персонаж Tokyo Revengers?",status:"published",created:new Date().toISOString()}
+  ];
+
+  state.comments=[
+    {id:"c_001",postId:"p_002",author:"TokyoUser",text:"Майки — легенда!",status:"published",created:new Date().toISOString()}
+  ];
+
+  state.initialized=true;
+  save();
+}
+
+function open(){
+  document.getElementById("dm7-admin").classList.add("active");
+
+  if(!state.password){
+    document.getElementById("dm7-login-screen").style.display="block";
+    document.getElementById("dm7-main").style.display="none";
+    document.querySelector("#dm7-login-screen h2").textContent="CREATE ADMIN CODE";
+    document.querySelector("#dm7-login-screen p.dm7-muted").textContent="Создай локальный код доступа";
+  } else {
+    document.getElementById("dm7-login-screen").style.display="block";
+    document.getElementById("dm7-main").style.display="none";
+    document.querySelector("#dm7-login-screen h2").textContent="ADMIN ACCESS";
+    document.querySelector("#dm7-login-screen p.dm7-muted").textContent="Введи локальный код доступа";
+  }
+}
+
+function close(){
+  document.getElementById("dm7-admin").classList.remove("active");
+}
+
+function login(){
+  const input=document.getElementById("dm7-password");
+  const value=input.value;
+
+  if(!value || value.length<6){
+    toast("Код должен содержать минимум 6 символов");
+    return;
+  }
+
+  if(!state.password){
+    state.password=value;
+    seed();
+    log("ADMIN_SETUP","Создан локальный код администратора");
+    save();
+  } else if(value!==state.password){
+    toast("Неверный код доступа");
+    return;
+  }
+
+  input.value="";
+  document.getElementById("dm7-login-screen").style.display="none";
+  document.getElementById("dm7-main").style.display="grid";
+  render("dashboard");
+  toast("Добро пожаловать в Control Center");
+}
+
+function stats(){
+  return {
+    users:state.users.length,
+    posts:state.posts.length,
+    comments:state.comments.length,
+    blocked:state.blocked.length,
+    announcements:state.announcements.length
+  };
+}
+
+function heading(title,sub){
+  return `<h1 class="dm7-heading">${title}</h1>
+  <div class="dm7-sub">${sub||"DARK MIKEY SYSTEM"}</div>`;
+}
+
+function card(title,content){
+  return `<section class="dm7-card"><h3>${title}</h3>${content}</section>`;
+}
+
+function renderDashboard(){
+  const s=stats();
+
+  return heading("Панель управления","Общая статистика сообщества")+
+  `<div class="dm7-stats">
+    <div class="dm7-stat"><small>Пользователи</small><strong>${s.users}</strong></div>
+    <div class="dm7-stat"><small>Публикации</small><strong>${s.posts}</strong></div>
+    <div class="dm7-stat"><small>Комментарии</small><strong>${s.comments}</strong></div>
+    <div class="dm7-stat"><small>Заблокировано</small><strong>${s.blocked}</strong></div>
+  </div>`+
+  card("Быстрые действия",`
+    <div class="dm7-actions">
+      <button class="dm7-btn red" onclick="DM7.go('posts')">Публикации</button>
+      <button class="dm7-btn" onclick="DM7.go('users')">Пользователи</button>
+      <button class="dm7-btn" onclick="DM7.go('moderation')">Модерация</button>
+      <button class="dm7-btn" onclick="DM7.go('announcements')">Объявление</button>
+    </div>
+  `)+
+  card("Последние действия",renderRecentLogs());
+}
+
+function renderRecentLogs(){
+  if(!state.logs.length) return `<div class="dm7-empty">Журнал пока пуст</div>`;
+
+  return `<div class="dm7-list">${state.logs.slice(0,6).map(x=>`
+    <div class="dm7-log">
+      <b>${escapeHTML(x.action)}</b>
+      <div>${escapeHTML(x.details)}</div>
+      <small class="dm7-muted">${new Date(x.date).toLocaleString()}</small>
+    </div>`).join("")}</div>`;
+}
+
+function renderPosts(){
+  return heading("Публикации","Управление пользовательским контентом")+
+  `<input class="dm7-input dm7-search" id="dm7-post-search" placeholder="Поиск публикаций..." oninput="DM7.filterPosts()">`+
+  `<div id="dm7-post-list">${postItems(state.posts)}</div>`;
+}
+
+function postItems(items){
+  if(!items.length) return `<div class="dm7-empty">Публикаций нет</div>`;
+
+  return `<div class="dm7-list">${items.map(p=>{
+    const hidden=state.hiddenPosts.includes(p.id);
+    return `<article class="dm7-item">
+      <div class="dm7-row">
+        <div class="dm7-item-title">${escapeHTML(p.author)}</div>
+        <span class="dm7-badge">${hidden?"СКРЫТА":escapeHTML(p.status)}</span>
+      </div>
+      <p>${escapeHTML(p.text)}</p>
+      <div class="dm7-muted">${new Date(p.created).toLocaleString()}</div>
+      <div class="dm7-actions">
+        <button class="dm7-btn ${hidden?"green":"red"}" onclick="DM7.togglePost('${p.id}')">${hidden?"Восстановить":"Скрыть"}</button>
+        <button class="dm7-btn red" onclick="DM7.deletePost('${p.id}')">Удалить</button>
+      </div>
+    </article>`;
+  }).join("")}</div>`;
+}
+
+function filterPosts(){
+  const q=document.getElementById("dm7-post-search").value.toLowerCase();
+  const result=state.posts.filter(p=>(p.text+" "+p.author).toLowerCase().includes(q));
+  document.getElementById("dm7-post-list").innerHTML=postItems(result);
+}
+
+function renderComments(){
+  if(!state.comments.length) return heading("Комментарии","Модерация обсуждений")+
+  `<div class="dm7-empty">Комментариев нет</div>`;
+
+  return heading("Комментарии","Модерация обсуждений")+
+  `<div class="dm7-list">${state.comments.map(c=>{
+    const hidden=state.hiddenComments.includes(c.id);
+    return `<article class="dm7-item">
+      <div class="dm7-row">
+        <b>${escapeHTML(c.author)}</b>
+        <span class="dm7-badge">${hidden?"СКРЫТ":"АКТИВЕН"}</span>
+      </div>
+      <p>${escapeHTML(c.text)}</p>
+      <div class="dm7-muted">Публикация: ${escapeHTML(c.postId)}</div>
+      <div class="dm7-actions">
+        <button class="dm7-btn ${hidden?"green":"red"}" onclick="DM7.toggleComment('${c.id}')">${hidden?"Восстановить":"Скрыть"}</button>
+        <button class="dm7-btn red" onclick="DM7.deleteComment('${c.id}')">Удалить</button>
+      </div>
+    </article>`;
+  }).join("")}</div>`;
+}
+
+function renderUsers(){
+  return heading("Пользователи","Управление аккаунтами сообщества")+
+  `<input class="dm7-input dm7-search" id="dm7-user-search" placeholder="Имя, email или ID..." oninput="DM7.filterUsers()">`+
+  `<div id="dm7-user-list">${userItems(state.users)}</div>`;
+}
+
+function userItems(items){
+  if(!items.length) return `<div class="dm7-empty">Пользователи не найдены</div>`;
+
+  return `<div class="dm7-list">${items.map(u=>{
+    const blocked=state.blocked.includes(u.id);
+    return `<article class="dm7-item">
+      <div class="dm7-row">
+        <b>${escapeHTML(u.name)}</b>
+        <span class="dm7-badge">${escapeHTML(u.role)}</span>
+      </div>
+      <div class="dm7-muted">${escapeHTML(u.email)} · ${escapeHTML(u.id)}</div>
+      <div class="dm7-muted">Статус: ${blocked?"ЗАБЛОКИРОВАН":"АКТИВЕН"}</div>
+      <div class="dm7-actions">
+        <button class="dm7-btn" onclick="DM7.changeRole('${u.id}')">Изменить роль</button>
+        <button class="dm7-btn ${blocked?"green":"red"}" onclick="DM7.toggleBlock('${u.id}')">${blocked?"Разблокировать":"Заблокировать"}</button>
+      </div>
+    </article>`;
+  }).join("")}</div>`;
+}
+
+function filterUsers(){
+  const q=document.getElementById("dm7-user-search").value.toLowerCase();
+  document.getElementById("dm7-user-list").innerHTML=userItems(
+    state.users.filter(u=>(u.name+" "+u.email+" "+u.id).toLowerCase().includes(q))
+  );
+}
+
+function renderSearch(){
+  return heading("Поиск по сообществу","Единый поиск по локальным данным")+
+  `<input class="dm7-input" id="dm7-global-search" placeholder="Введите запрос..." oninput="DM7.globalSearch()">`+
+  `<div id="dm7-global-results"></div>`;
+}
+
+function globalSearch(){
+  const q=document.getElementById("dm7-global-search").value.toLowerCase();
+  if(!q){
+    document.getElementById("dm7-global-results").innerHTML="";
+    return;
+  }
+
+  const groups=[
+    ["Пользователи",state.users.filter(x=>(x.name+" "+x.email).toLowerCase().includes(q))],
+    ["Публикации",state.posts.filter(x=>(x.author+" "+x.text).toLowerCase().includes(q))],
+    ["Комментарии",state.comments.filter(x=>(x.author+" "+x.text).toLowerCase().includes(q))]
+  ];
+
+  document.getElementById("dm7-global-results").innerHTML=groups.map(([name,items])=>
+    card(name,items.length?`<div class="dm7-list">${items.map(x=>`
+      <div class="dm7-item">
+        <b>${escapeHTML(x.author||x.name)}</b>
+        <p>${escapeHTML(x.text||x.email||"")}</p>
+        <small class="dm7-muted">${escapeHTML(x.id)}</small>
+      </div>`).join("")}</div>`:`<div class="dm7-muted">Совпадений нет</div>`)
+  ).join("");
+}
+
+function renderAnnouncements(){
+  return heading("Системные объявления","Публикация важных сообщений")+
+  card("Новое объявление",`
+    <input class="dm7-input" id="dm7-ann-title" placeholder="Заголовок">
+    <textarea class="dm7-textarea" id="dm7-ann-body" placeholder="Текст объявления"></textarea>
+    <button class="dm7-btn red" onclick="DM7.addAnnouncement()">ОПУБЛИКОВАТЬ</button>
+  `)+
+  card("История объявлений",state.announcements.length?
+    `<div class="dm7-list">${state.announcements.map(a=>`
+      <div class="dm7-item">
+        <b>${escapeHTML(a.title)}</b>
+        <p>${escapeHTML(a.body)}</p>
+        <small class="dm7-muted">${new Date(a.created).toLocaleString()}</small>
+        <div class="dm7-actions"><button class="dm7-btn red" onclick="DM7.deleteAnnouncement('${a.id}')">Удалить</button></div>
+      </div>`).join("")}</div>`:
+    `<div class="dm7-empty">Объявлений пока нет</div>`
+  );
+}
+
+function renderModeration(){
+  const hiddenPosts=state.posts.filter(p=>state.hiddenPosts.includes(p.id));
+  const hiddenComments=state.comments.filter(c=>state.hiddenComments.includes(c.id));
+
+  return heading("Модерация","Очередь скрытого контента")+
+  card("Скрытые публикации",hiddenPosts.length?
+    postItems(hiddenPosts):`<div class="dm7-empty">Нет скрытых публикаций</div>`)+
+  card("Скрытые комментарии",hiddenComments.length?
+    `<div class="dm7-list">${hiddenComments.map(c=>`
+      <div class="dm7-item">
+        <b>${escapeHTML(c.author)}</b>
+        <p>${escapeHTML(c.text)}</p>
+        <button class="dm7-btn green" onclick="DM7.toggleComment('${c.id}')">Восстановить</button>
+      </div>`).join("")}</div>`:`<div class="dm7-empty">Нет скрытых комментариев</div>`);
+}
+
+function renderLogs(){
+  return heading("Журнал действий","История операций администратора")+
+  `<div class="dm7-actions">
+    <button class="dm7-btn" onclick="DM7.exportLogs()">Экспорт JSON</button>
+    <button class="dm7-btn red" onclick="DM7.clearLogs()">Очистить журнал</button>
+  </div>`+
+  (state.logs.length?state.logs.map(x=>`
+    <div class="dm7-log">
+      <b>${escapeHTML(x.action)}</b>
+      <div>${escapeHTML(x.details)}</div>
+      <small class="dm7-muted">${new Date(x.date).toLocaleString()}</small>
+    </div>`).join(""):`<div class="dm7-empty">Журнал пуст</div>`);
+}
+
+function renderSettings(){
+  return heading("Настройки системы","Локальная конфигурация панели")+
+  card("Безопасность",`
+    <p class="dm7-warning">Код хранится локально в браузере. Это не настоящая серверная авторизация: пользователь с доступом к DevTools или localStorage может обойти её.</p>
+    <input type="password" class="dm7-input" id="dm7-new-password" placeholder="Новый код (минимум 6 символов)">
+    <button class="dm7-btn red" onclick="DM7.changePassword()">ИЗМЕНИТЬ КОД</button>
+  `)+
+  card("Данные",`
+    <button class="dm7-btn" onclick="DM7.exportData()">Экспорт резервной копии</button>
+    <button class="dm7-btn" onclick="DM7.importData()">Импорт резервной копии</button>
+    <input type="file" id="dm7-import-file" accept="application/json" style="display:none" onchange="DM7.readImport(event)">
+    <button class="dm7-btn red" onclick="DM7.resetData()">Сбросить локальную базу</button>
+  `);
+}
+
+function render(page){
+  currentPage=page;
+  document.querySelectorAll(".dm7-nav").forEach(b=>
+    b.classList.toggle("active",b.dataset.page===page)
+  );
+
+  const pages={
+    dashboard:renderDashboard,
+    posts:renderPosts,
+    comments:renderComments,
+    users:renderUsers,
+    search:renderSearch,
+    announcements:renderAnnouncements,
+    moderation:renderModeration,
+    logs:renderLogs,
+    settings:renderSettings
+  };
+
+  document.getElementById("dm7-page").innerHTML=(pages[page]||renderDashboard)();
+}
+
+function togglePost(postId){
+  const arr=state.hiddenPosts;
+  const i=arr.indexOf(postId);
+  if(i>=0) arr.splice(i,1);
+  else arr.push(postId);
+  log("POST_MODERATION",`Изменён статус публикации ${postId}`);
+  save();render(currentPage);
+}
+
+function deletePost(postId){
+  if(!confirm("Удалить публикацию и связанные комментарии?"))return;
+  state.posts=state.posts.filter(p=>p.id!==postId);
+  state.comments=state.comments.filter(c=>c.postId!==postId);
+  state.hiddenPosts=state.hiddenPosts.filter(x=>x!==postId);
+  log("POST_DELETE",`Удалена публикация ${postId}`);
+  save();render(currentPage);
+}
+
+function toggleComment(commentId){
+  const i=state.hiddenComments.indexOf(commentId);
+  if(i>=0) state.hiddenComments.splice(i,1);
+  else state.hiddenComments.push(commentId);
+  log("COMMENT_MODERATION",`Изменён статус комментария ${commentId}`);
+  save();render(currentPage);
+}
+
+function deleteComment(commentId){
+  if(!confirm("Удалить комментарий?"))return;
+  state.comments=state.comments.filter(c=>c.id!==commentId);
+  state.hiddenComments=state.hiddenComments.filter(x=>x!==commentId);
+  log("COMMENT_DELETE",`Удалён комментарий ${commentId}`);
+  save();render(currentPage);
+}
+
+function toggleBlock(userId){
+  if(userId==="u_admin"){
+    toast("Нельзя заблокировать локального владельца");
+    return;
+  }
+  const i=state.blocked.indexOf(userId);
+  if(i>=0) state.blocked.splice(i,1);
+  else state.blocked.push(userId);
+  log("USER_BLOCK",`Изменён статус блокировки ${userId}`);
+  save();render(currentPage);
+}
+
+function changeRole(userId){
+  const user=state.users.find(u=>u.id===userId);
+  if(!user)return;
+  if(user.id==="u_admin"){
+    toast("Роль владельца защищена");
+    return;
+  }
+
+  const roles=["user","moderator","admin"];
+  const next=prompt("Новая роль:\nuser / moderator / admin",user.role);
+  if(!next)return;
+  if(!roles.includes(next)){
+    toast("Неизвестная роль");
+    return;
+  }
+  user.role=next;
+  log("ROLE_CHANGE",`${user.name}: новая роль ${next}`);
+  save();render(currentPage);
+}
+
+function addAnnouncement(){
+  const title=document.getElementById("dm7-ann-title").value.trim();
+  const body=document.getElementById("dm7-ann-body").value.trim();
+  if(!title||!body){
+    toast("Заполни заголовок и текст");
+    return;
+  }
+  state.announcements.unshift({id:id(),title,body,created:new Date().toISOString()});
+  log("ANNOUNCEMENT_CREATE",title);
+  save();render(currentPage);toast("Объявление добавлено");
+}
+
+function deleteAnnouncement(announcementId){
+  if(!confirm("Удалить объявление?"))return;
+  state.announcements=state.announcements.filter(a=>a.id!==announcementId);
+  log("ANNOUNCEMENT_DELETE",announcementId);
+  save();render(currentPage);
+}
+
+function changePassword(){
+  const value=document.getElementById("dm7-new-password").value;
+  if(value.length<6){
+    toast("Минимум 6 символов");
+    return;
+  }
+  state.password=value;
+  log("PASSWORD_CHANGE","Изменён локальный код доступа");
+  save();toast("Код изменён");
+  document.getElementById("dm7-new-password").value="";
+}
+
+function exportData(){
+  download(JSON.stringify(state,null,2),"dark-mikey-backup.json");
+}
+
+function exportLogs(){
+  download(JSON.stringify(state.logs,null,2),"dark-mikey-logs.json");
+}
+
+function download(content,filename){
+  const blob=new Blob([content],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=filename;a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(){
+  document.getElementById("dm7-import-file").click();
+}
+
+function readImport(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!data || !Array.isArray(data.users)||!Array.isArray(data.posts)){
+        throw new Error("Неверный формат");
+      }
+      if(!confirm("Заменить текущие локальные данные резервной копией?"))return;
+      state={...defaults,...data};
+      save();render("dashboard");toast("Данные восстановлены");
+    }catch(e){toast("Ошибка импорта: "+e.message);}
+  };
+  reader.readAsText(file);
+  event.target.value="";
+}
+
+function clearLogs(){
+  if(!confirm("Очистить журнал действий?"))return;
+  state.logs=[];
+  save();render("logs");
+}
+
+function resetData(){
+  if(!confirm("ВНИМАНИЕ: удалить локальные данные админ-панели?"))return;
+  if(!confirm("Подтверди сброс ещё раз"))return;
+  localStorage.removeItem(KEY);
+  state={...defaults};
+  open();
+  toast("Локальная база сброшена");
+}
+
+document.querySelectorAll(".dm7-nav").forEach(button=>{
+  button.addEventListener("click",()=>render(button.dataset.page));
+});
+
+window.DM7={
+  open,close,login,go:render,
+  filterPosts,filterUsers,globalSearch,
+  togglePost,deletePost,toggleComment,deleteComment,
+  toggleBlock,changeRole,addAnnouncement,deleteAnnouncement,
+  changePassword,exportData,exportLogs,importData,readImport,
+  clearLogs,resetData
+};
+
+})();
+</script>
+<!-- END DARK MIKEY EXPANSION 7 -->
+
+
+<!-- =====================================================
+ DARK MIKEY — EXPANSION 8
+ FINAL SYSTEM
+===================================================== -->
+
+<style>
+#dm8 {
+  --red:#e32332;
+  --bg:#0b0b0b;
+  --panel:#151515;
+  --line:#303030;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+#dm8 * {box-sizing:border-box}
+.dm8-progress {
+  position:fixed;top:0;left:0;width:0;height:3px;
+  background:var(--red);z-index:100000;
+}
+.dm8-tools {
+  position:fixed;right:15px;bottom:76px;z-index:9000;
+  display:flex;flex-direction:column;gap:9px;
+}
+.dm8-tool {
+  width:47px;height:47px;border-radius:50%;
+  border:1px solid #444;background:#171717;color:#fff;
+  font-size:19px;box-shadow:0 4px 15px #0008;
+}
+.dm8-tool:hover {background:#9e1722}
+.dm8-panel {
+  display:none;position:fixed;inset:0;z-index:100000;
+  background:#000c;padding:15px;overflow:auto;
+}
+.dm8-panel.active {display:block}
+.dm8-window {
+  max-width:650px;margin:55px auto;background:#101010;
+  border:1px solid #333;border-radius:15px;padding:20px;
+}
+.dm8-head {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;border-bottom:1px solid #333;padding-bottom:14px;
+}
+.dm8-head h2 {margin:0;font-size:19px}
+.dm8-close {
+  background:#222;color:white;border:1px solid #444;
+  padding:9px 13px;border-radius:8px;
+}
+.dm8-entry {
+  background:#191919;border:1px solid #303030;
+  border-radius:10px;padding:13px;margin:10px 0;
+}
+.dm8-entry small {color:#999}
+.dm8-btn {
+  background:#262626;color:white;border:1px solid #444;
+  padding:10px 13px;border-radius:8px;margin:3px;
+}
+.dm8-btn.red {background:#9e1722;border-color:#c92a37}
+.dm8-field {
+  width:100%;padding:12px;background:#090909;color:#fff;
+  border:1px solid #444;border-radius:8px;margin:7px 0;
+}
+.dm8-muted {color:#999;font-size:12px}
+.dm8-toast {
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
+  background:#222;border:1px solid #555;color:#fff;
+  padding:12px 18px;border-radius:10px;z-index:100002;
+  display:none;max-width:90%;text-align:center;
+}
+.dm8-command {
+  position:fixed;inset:0;background:#000d;z-index:100001;
+  display:none;padding:15px;
+}
+.dm8-command.active {display:block}
+.dm8-command-box {
+  max-width:550px;margin:15vh auto;background:#151515;
+  border:1px solid #444;border-radius:13px;padding:15px;
+}
+.dm8-command-item {
+  padding:12px;border-radius:8px;background:#202020;
+  margin-top:7px;cursor:pointer;
+}
+.dm8-command-item:hover {background:#45151a}
+body.dm8-compact .dm8-entry {padding:9px;margin:6px 0}
+@media(max-width:600px) {
+  .dm8-tools {right:10px;bottom:70px}
+  .dm8-window {margin:15px auto;padding:14px}
+}
+</style>
+
+<div id="dm8">
+  <div class="dm8-progress" id="dm8-progress"></div>
+
+  <div class="dm8-tools">
+    <button class="dm8-tool" onclick="DM8.openNotifications()" title="Уведомления">♧</button>
+    <button class="dm8-tool" onclick="DM8.openSearch()" title="Поиск">⌕</button>
+    <button class="dm8-tool" onclick="DM8.openSettings()" title="Настройки">⚙</button>
+    <button class="dm8-tool" onclick="DM8.top()" title="Наверх">↑</button>
+  </div>
+
+  <div class="dm8-panel" id="dm8-notifications">
+    <div class="dm8-window">
+      <div class="dm8-head">
+        <h2>СИСТЕМНЫЕ УВЕДОМЛЕНИЯ</h2>
+        <button class="dm8-close" onclick="DM8.closePanels()">✕</button>
+      </div>
+      <div id="dm8-notification-list"></div>
+      <button class="dm8-btn red" onclick="DM8.clearNotifications()">Очистить уведомления</button>
+    </div>
+  </div>
+
+  <div class="dm8-panel" id="dm8-settings">
+    <div class="dm8-window">
+      <div class="dm8-head">
+        <h2>НАСТРОЙКИ DARK MIKEY</h2>
+        <button class="dm8-close" onclick="DM8.closePanels()">✕</button>
+      </div>
+
+      <div class="dm8-entry">
+        <b>Компактный интерфейс</b>
+        <p class="dm8-muted">Уменьшает расстояния между элементами.</p>
+        <button class="dm8-btn" onclick="DM8.toggleCompact()">Переключить</button>
+      </div>
+
+      <div class="dm8-entry">
+        <b>Уведомления</b>
+        <p class="dm8-muted">Разрешить браузерные уведомления, если браузер поддерживает их.</p>
+        <button class="dm8-btn" onclick="DM8.enableBrowserNotifications()">Разрешить</button>
+      </div>
+
+      <div class="dm8-entry">
+        <b>Резервная копия сайта</b>
+        <p class="dm8-muted">Экспортирует данные модулей DARK MIKEY из localStorage.</p>
+        <button class="dm8-btn red" onclick="DM8.backup()">СОЗДАТЬ BACKUP</button>
+      </div>
+
+      <div class="dm8-entry">
+        <b>Информация</b>
+        <p class="dm8-muted">DARK MIKEY — Tokyo Revengers Community.</p>
+        <p class="dm8-muted">Final System · Version 8.0</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dm8-panel" id="dm8-search">
+    <div class="dm8-window">
+      <div class="dm8-head">
+        <h2>ГЛОБАЛЬНЫЙ ПОИСК</h2>
+        <button class="dm8-close" onclick="DM8.closePanels()">✕</button>
+      </div>
+      <input id="dm8-query" class="dm8-field" placeholder="Поиск по странице..." oninput="DM8.search()">
+      <div id="dm8-results"></div>
+    </div>
+  </div>
+
+  <div class="dm8-command" id="dm8-command">
+    <div class="dm8-command-box">
+      <input class="dm8-field" id="dm8-command-input" placeholder="Введите команду..." oninput="DM8.commandSearch()">
+      <div id="dm8-command-results"></div>
+      <p class="dm8-muted">Нажми ESC для закрытия</p>
+    </div>
+  </div>
+
+  <div class="dm8-toast" id="dm8-toast"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+const NOTIFY_KEY="dark_mikey_final_notifications";
+const SETTINGS_KEY="dark_mikey_final_settings";
+
+let notifications=[];
+let settings={compact:false};
+
+try {
+  notifications=JSON.parse(localStorage.getItem(NOTIFY_KEY)||"[]");
+  if(!Array.isArray(notifications)) notifications=[];
+} catch(e) {notifications=[];}
+
+try {
+  settings={...settings,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")};
+} catch(e) {}
+
+function saveNotifications(){
+  localStorage.setItem(NOTIFY_KEY,JSON.stringify(notifications));
+}
+
+function saveSettings(){
+  localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
+}
+
+function safe(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[c]));
+}
+
+function toast(message){
+  const el=document.getElementById("dm8-toast");
+  el.textContent=message;
+  el.style.display="block";
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>el.style.display="none",2600);
+}
+
+function notify(title,message){
+  notifications.unshift({
+    id:Date.now()+"_"+Math.random().toString(36).slice(2),
+    title,
+    message,
+    date:new Date().toISOString(),
+    read:false
+  });
+
+  notifications=notifications.slice(0,100);
+  saveNotifications();
+  toast(title+": "+message);
+
+  if("Notification" in window && Notification.permission==="granted"){
+    try {new Notification(title,{body:message});} catch(e) {}
+  }
+}
+
+function openNotifications(){
+  renderNotifications();
+  document.getElementById("dm8-notifications").classList.add("active");
+}
+
+function renderNotifications(){
+  const target=document.getElementById("dm8-notification-list");
+
+  if(!notifications.length){
+    target.innerHTML='<div class="dm8-entry">Уведомлений пока нет.</div>';
+    return;
+  }
+
+  target.innerHTML=notifications.map(n=>`
+    <div class="dm8-entry" style="${n.read?"opacity:.6":""}">
+      <b>${safe(n.title)}</b>
+      <p>${safe(n.message)}</p>
+      <small>${new Date(n.date).toLocaleString()}</small>
+      <button class="dm8-btn" onclick="DM8.markRead('${safe(n.id)}')">Прочитано</button>
+    </div>
+  `).join("");
+}
+
+function markRead(id){
+  const item=notifications.find(n=>n.id===id);
+  if(item)item.read=true;
+  saveNotifications();
+  renderNotifications();
+}
+
+function clearNotifications(){
+  if(!confirm("Удалить все уведомления?"))return;
+  notifications=[];
+  saveNotifications();
+  renderNotifications();
+  toast("Уведомления очищены");
+}
+
+function closePanels(){
+  document.querySelectorAll(".dm8-panel").forEach(x=>x.classList.remove("active"));
+}
+
+function openSearch(){
+  closePanels();
+  document.getElementById("dm8-search").classList.add("active");
+  document.getElementById("dm8-query").focus();
+}
+
+function search(){
+  const q=document.getElementById("dm8-query").value.trim().toLowerCase();
+  const target=document.getElementById("dm8-results");
+
+  if(!q){
+    target.innerHTML="";
+    return;
+  }
+
+  const elements=Array.from(document.querySelectorAll("h1,h2,h3,h4,p,article,section,a,button"))
+    .filter(el=>!el.closest("#dm8")&&!el.closest("#dm7-admin"))
+    .filter(el=>el.innerText&&el.innerText.toLowerCase().includes(q))
+    .slice(0,25);
+
+  if(!elements.length){
+    target.innerHTML='<div class="dm8-entry">Ничего не найдено.</div>';
+    return;
+  }
+
+  target.innerHTML=elements.map((el,i)=>`
+    <div class="dm8-entry">
+      <b>${safe(el.innerText.slice(0,110))}</b>
+      <button class="dm8-btn" onclick="DM8.jump(${i})">Перейти</button>
+    </div>
+  `).join("");
+
+  window._dm8SearchResults=elements;
+}
+
+function jump(index){
+  const el=window._dm8SearchResults?.[index];
+  if(!el)return;
+  closePanels();
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.style.outline="2px solid #e32332";
+  setTimeout(()=>el.style.outline="",1800);
+}
+
+function openSettings(){
+  document.getElementById("dm8-settings").classList.add("active");
+}
+
+function toggleCompact(){
+  settings.compact=!settings.compact;
+  document.body.classList.toggle("dm8-compact",settings.compact);
+  saveSettings();
+  toast(settings.compact?"Компактный режим включён":"Компактный режим выключен");
+}
+
+function enableBrowserNotifications(){
+  if(!("Notification" in window)){
+    toast("Браузер не поддерживает уведомления");
+    return;
+  }
+
+  Notification.requestPermission().then(permission=>{
+    toast(permission==="granted"?"Уведомления разрешены":"Разрешение не предоставлено");
+  });
+}
+
+function backup(){
+  const data={};
+  const prefixes=["dark_mikey_","dm7_","dm8_"];
+
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(key&&prefixes.some(prefix=>key.startsWith(prefix))){
+      data[key]=localStorage.getItem(key);
+    }
+  }
+
+  const blob=new Blob([JSON.stringify({
+    application:"DARK MIKEY",
+    version:"8.0",
+    created:new Date().toISOString(),
+    data
+  },null,2)],{type:"application/json"});
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="dark-mikey-backup-"+new Date().toISOString().slice(0,10)+".json";
+  a.click();
+  URL.revokeObjectURL(url);
+  toast("Резервная копия создана");
+}
+
+function top(){
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const commands=[
+  {name:"Главная страница",action:()=>top()},
+  {name:"Открыть уведомления",action:()=>openNotifications()},
+  {name:"Глобальный поиск",action:()=>openSearch()},
+  {name:"Настройки",action:()=>openSettings()},
+  {name:"Админ-панель",action:()=>window.DM7?.open()},
+  {name:"Резервная копия",action:()=>backup()}
+];
+
+function openCommand(){
+  const panel=document.getElementById("dm8-command");
+  panel.classList.add("active");
+  document.getElementById("dm8-command-input").value="";
+  commandSearch();
+  document.getElementById("dm8-command-input").focus();
+}
+
+function commandSearch(){
+  const q=document.getElementById("dm8-command-input").value.toLowerCase();
+  const result=commands.filter(x=>x.name.toLowerCase().includes(q));
+
+  document.getElementById("dm8-command-results").innerHTML=result.map((x,i)=>`
+    <div class="dm8-command-item" onclick="DM8.runCommand(${commands.indexOf(x)})">
+      ${safe(x.name)}
+    </div>
+  `).join("")||'<div class="dm8-entry">Команды не найдены</div>';
+}
+
+function runCommand(index){
+  const command=commands[index];
+  if(!command)return;
+  document.getElementById("dm8-command").classList.remove("active");
+  command.action();
+}
+
+function progress(){
+  const scroll=document.documentElement.scrollTop;
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=max>0?scroll/max*100:0;
+  document.getElementById("dm8-progress").style.width=percent+"%";
+}
+
+function init(){
+  document.body.classList.toggle("dm8-compact",settings.compact);
+
+  window.addEventListener("scroll",progress,{passive:true});
+
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+      closePanels();
+      document.getElementById("dm8-command").classList.remove("active");
+    }
+
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
+      event.preventDefault();
+      openCommand();
+    }
+  });
+
+  if(!sessionStorage.getItem("dm8_welcome")){
+    notify("DARK MIKEY","Финальная система сайта готова к работе.");
+    sessionStorage.setItem("dm8_welcome","1");
+  }
+}
+
+window.DM8={
+  notify,openNotifications,markRead,clearNotifications,
+  closePanels,openSearch,search,jump,openSettings,
+  toggleCompact,enableBrowserNotifications,backup,top,
+  openCommand,commandSearch,runCommand
+};
+
+init();
+
+})();
+</script>
+
+<!-- =====================================================
+ DARK MIKEY — FINAL SYSTEM COMPLETE
+===================================================== -->
+
+</body>
+</html>
+
+
